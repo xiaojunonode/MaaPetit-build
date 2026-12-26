@@ -1,4 +1,4 @@
-name: MaaPetit installer 0.3.0-beta.5.1 (macOS island)
+name: MaaPetit installer 0.3.0-beta.5.2 (macOS island)
 
 on:
   push:
@@ -15,8 +15,8 @@ jobs:
     env:
       CARGO_INCREMENTAL: '0'
       PYTHONUTF8: '1'
-      VERSION: 0.3.0-beta.5.1
-      CLIENT_VERSION: 2.7.1-maapetit.36.1
+      VERSION: 0.3.0-beta.5.2
+      CLIENT_VERSION: 2.7.1-maapetit.36.2
     steps:
       - uses: actions/checkout@v6
         with:
@@ -72,7 +72,7 @@ jobs:
           "Based on official v0.3.0-beta.5 (403bcd8) with macOS Liquid Glass dark island header" >> $env:GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v6
         with:
-          name: MaaPetit-0.3.0-beta.5.1-windows-x64
+          name: MaaPetit-0.3.0-beta.5.2-windows-x64
           path: |
             artifacts/*-win-x86_64-setup.exe*
             artifacts/*-win-x86_64.zip*

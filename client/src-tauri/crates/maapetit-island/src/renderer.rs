@@ -124,6 +124,10 @@ fn present_dib(hwnd: HWND, frame: &Capsule, pixels: Option<&[u8]>, position: POI
 }
 
 pub fn render(frame: &Capsule) -> Result<Vec<u8>> {
+    render_with_backdrop(frame, None)
+}
+
+pub fn render_with_backdrop(frame: &Capsule, backdrop: Option<&crate::Backdrop>) -> Result<Vec<u8>> {
     // Fault injection is confined to opt-in builds. The device case fails after
     // the first successful paint so the cleanup path owns an existing surface.
     #[cfg(feature = "island-replay")]
@@ -134,10 +138,10 @@ pub fn render(frame: &Capsule) -> Result<Vec<u8>> {
         if fault == "init" || (fault == "device" && STARTED.load(Ordering::Relaxed)) {
             return Err(windows::Win32::Foundation::E_FAIL.into());
         }
-        let pixels = paint::paint(frame)?;
+        let pixels = paint::paint(frame, backdrop)?;
         STARTED.store(true, Ordering::Relaxed);
         Ok(pixels)
     }
     #[cfg(not(feature = "island-replay"))]
-    paint::paint(frame)
+    paint::paint(frame, backdrop)
 }

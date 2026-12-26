@@ -214,12 +214,13 @@ pub fn hit(f: &Capsule, x: i32, y: i32) -> Action {
         return Action::Expand;
     }
     if f.theme == "dark" {
-        // macOS Liquid Glass header: lock button sits in the top-right glass circle.
-        if (416..443).contains(&x) && (7..35).contains(&y) {
+        // Single-card macOS Liquid Glass header: two 30 px circles at the top-right,
+        // segmented control with travelling lens at the top-left.
+        if (398..433).contains(&x) && (1..36).contains(&y) {
             return Action::Lock;
         }
-        if (12..110).contains(&x) && (5..35).contains(&y) {
-            return Action::Scope(x >= 62);
+        if (12..114).contains(&x) && (4..37).contains(&y) {
+            return Action::Scope(x >= 64);
         }
         return Action::Expand;
     }

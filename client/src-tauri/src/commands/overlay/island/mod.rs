@@ -34,6 +34,8 @@ pub(super) struct Host {
     icons: icons::IconCache,
     z_order: super::z_order::Tracker,
     scale: f64,
+    backdrop: Option<native::Backdrop>,
+    backdrop_at: Option<std::time::Instant>,
 }
 
 impl Drop for Host {
@@ -57,6 +59,8 @@ impl Host {
         self.z_order = Default::default();
         self.last = None;
         self.protected = None;
+        self.backdrop = None;
+        self.backdrop_at = None;
     }
 
     fn presentation_failed(&mut self) {
@@ -258,11 +262,51 @@ impl Host {
                 self.input.cancel(hwnd);
                 return Ok(());
             }
-            if !self.last.as_ref().is_some_and(|(old, _)| old == &frame) {
+            let moved = self.last.as_ref().is_none_or(|(_, p)| *p != pos);
+            let frame_changed = self.last.as_ref().is_none_or(|(old, _)| old != &frame) || moved;
+            let mut backdrop_changed = false;
+            if !self.basic && frame.theme == "dark" && !frame.compact() {
+                let mismatched = self.backdrop.as_ref().is_none_or(|b| {
+                    b.width != frame.width || b.height != frame.height
+                });
+                let due = mismatched
+                    || moved
+                    || self.backdrop_at.is_none_or(|t| {
+                        t.elapsed() >= std::time::Duration::from_millis(110)
+                    });
+                if due {
+                    let captured = {
+                        let _ = popup.set_capture_exclusion(true);
+                        let shot =
+                            native::window::capture_screen(pos.0, pos.1, frame.width, frame.height);
+                        let _ = popup.set_capture_exclusion(protect);
+                        shot
+                    };
+                    self.backdrop_at = Some(std::time::Instant::now());
+                    if let Some(shot) = captured {
+                        if self.backdrop.as_ref() != Some(&shot) {
+                            self.backdrop = Some(shot);
+                            if !frame_changed {
+                                backdrop_changed = true;
+                            }
+                        }
+                    } else if mismatched {
+                        self.backdrop = None;
+                    }
+                }
+            }
+            let backdrop = if !self.basic && frame.theme == "dark" && !frame.compact() {
+                self.backdrop
+                    .as_ref()
+                    .filter(|b| b.width == frame.width && b.height == frame.height)
+            } else {
+                None
+            };
+            if frame_changed || backdrop_changed {
                 let position = POINT { x: pos.0, y: pos.1 };
                 if self.basic {
                     native::present_basic(hwnd, &frame, position)?;
-                } else if let Ok(pixels) = native::render(&frame) {
+                } else if let Ok(pixels) = native::render_with_backdrop(&frame, backdrop) {
                     native::present_at(hwnd, &frame, &pixels, position)?;
                 } else {
                     // Rebuild once. A repeated paint failure degrades to GDI on

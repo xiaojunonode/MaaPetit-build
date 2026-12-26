@@ -14,6 +14,14 @@ pub use renderer::*;
 #[cfg(windows)]
 pub mod window;
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Backdrop {
+    pub width: u32,
+    pub height: u32,
+    /// Top-down BGRX pixels as read from the composited desktop behind the island.
+    pub pixels: Vec<u8>,
+}
+
 #[derive(Clone, PartialEq, Deserialize, Default)]
 pub struct Capsule {
     #[serde(skip)]

@@ -9,6 +9,77 @@ use windows::{
 
 pub struct Popup(HWND);
 
+/// Reads the composited desktop rectangle into a top-down BGRX buffer.
+pub fn capture_screen(x: i32, y: i32, width: u32, height: u32) -> Option<crate::Backdrop> {
+    use windows::Win32::Graphics::Gdi::{
+        BitBlt, CreateCompatibleDC, CreateDIBSection, DeleteDC, DeleteObject, GetDC, ReleaseDC,
+        SelectObject, BITMAPINFO, BITMAPINFOHEADER, BI_RGB, DIB_RGB_COLORS, SRCCOPY,
+    };
+    if !(1..=4096).contains(&width) || !(1..=2048).contains(&height) {
+        return None;
+    }
+    // SAFETY: every GDI object created here is released before returning; pixels are copied
+    // synchronously after BitBlt.
+    unsafe {
+        let screen = GetDC(None);
+        if screen.is_invalid() {
+            return None;
+        }
+        let mut pixels = None;
+        let mut bits = std::ptr::null_mut();
+        let info = BITMAPINFO {
+            bmiHeader: BITMAPINFOHEADER {
+                biSize: size_of::<BITMAPINFOHEADER>() as u32,
+                biWidth: width as i32,
+                biHeight: -(height as i32),
+                biPlanes: 1,
+                biBitCount: 32,
+                biCompression: BI_RGB.0,
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        if let Ok(bitmap) = CreateDIBSection(None, &info, DIB_RGB_COLORS, &mut bits, None, 0) {
+            let memory = CreateCompatibleDC(Some(screen));
+            if !memory.is_invalid() && !bits.is_null() {
+                let previous = SelectObject(memory, bitmap.into());
+                if BitBlt(
+                    memory,
+                    0,
+                    0,
+                    width as i32,
+                    height as i32,
+                    Some(screen),
+                    x,
+                    y,
+                    SRCCOPY,
+                )
+                .is_ok()
+                {
+                    let len = width as usize * height as usize * 4;
+                    let mut buf = vec![0u8; len];
+                    std::ptr::copy_nonoverlapping(bits.cast::<u8>(), buf.as_mut_ptr(), len);
+                    for pixel in buf.chunks_exact_mut(4) {
+                        pixel[3] = 255;
+                    }
+                    pixels = Some(crate::Backdrop {
+                        width,
+                        height,
+                        pixels: buf,
+                    });
+                }
+                let _ = SelectObject(memory, previous);
+            }
+            if !memory.is_invalid() {
+                let _ = DeleteDC(memory);
+            }
+            let _ = DeleteObject(bitmap.into());
+        }
+        ReleaseDC(None, screen);
+        pixels
+    }
+}
+
 impl Popup {
     pub fn new(x: i32, y: i32) -> Result<Self> {
         // SAFETY: built-in STATIC class with no user callback or borrowed state.
@@ -32,6 +103,20 @@ impl Popup {
 
     pub fn hwnd(&self) -> HWND {
         self.0
+    }
+
+    pub fn set_capture_exclusion(&self, excluded: bool) -> Result<()> {
+        // SAFETY: only changes how capture APIs see this popup; the visible window is untouched.
+        unsafe {
+            SetWindowDisplayAffinity(
+                self.0,
+                if excluded {
+                    WDA_EXCLUDEFROMCAPTURE
+                } else {
+                    WDA_NONE
+                },
+            )
+        }
     }
 
     pub fn protect(&self, protect: bool) -> Result<()> {
