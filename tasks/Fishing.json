@@ -1,0 +1,2382 @@
+{
+  "option": {
+    "CoastalFishing_MaxCatches": {
+      "type": "select",
+      "label": "$option.CoastalFishing_MaxCatches.label",
+      "description": "$option.CoastalFishing_MaxCatches.description",
+      "default_case": "unlimited",
+      "cases": [
+        {
+          "name": "unlimited",
+          "label": "$option.CoastalFishing_MaxCatches.case.unlimited",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "max_catches": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "20",
+          "label": "$option.Fishing_Catches.case.20",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "max_catches": 20
+              }
+            }
+          }
+        },
+        {
+          "name": "50",
+          "label": "$option.Fishing_Catches.case.50",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "max_catches": 50
+              }
+            }
+          }
+        },
+        {
+          "name": "100",
+          "label": "$option.Fishing_Catches.case.100",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "max_catches": 100
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_CustomStop": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.Fishing_CustomStop.label",
+      "description": "$option.CoastalFishing_CustomStop.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "option": [
+            "CoastalFishing_CustomStopLimits"
+          ],
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "custom_stop": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "custom_stop": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_CustomStopLimits": {
+      "type": "input",
+      "label": "$option.Fishing_CustomStopLimits.label",
+      "description": "$option.Fishing_CustomStopLimits.description",
+      "min_filled": 1,
+      "min_filled_msg": "$option.Fishing_CustomStopLimits.min_filled_msg",
+      "inputs": [
+        {
+          "name": "target_catches",
+          "label": "$option.Fishing_CustomStopLimits.input.target_catches.label",
+          "description": "$option.Fishing_CustomStopLimits.input.target_catches.description",
+          "default": "",
+          "placeholder": "20",
+          "pipeline_type": "int",
+          "verify": "^[1-9][0-9]*$",
+          "pattern_msg": "$option.Fishing_CustomStopLimits.input.positive_int.pattern_msg"
+        },
+        {
+          "name": "max_duration_minutes",
+          "label": "$option.Fishing_CustomStopLimits.input.max_duration_minutes.label",
+          "description": "$option.Fishing_CustomStopLimits.input.max_duration_minutes.description",
+          "default": "",
+          "placeholder": "30",
+          "pipeline_type": "int",
+          "verify": "^[1-9][0-9]*$",
+          "pattern_msg": "$option.Fishing_CustomStopLimits.input.positive_int.pattern_msg"
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_CoastalFishing": {
+          "custom_action_param": {
+            "custom_target_catches": "{target_catches}",
+            "custom_max_duration_minutes": "{max_duration_minutes}"
+          }
+        }
+      }
+    },
+    "SharedFishing_NoCatchNotify": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.SharedFishing_NoCatchNotify.label",
+      "description": "$option.SharedFishing_NoCatchNotify.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on"
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off"
+        }
+      ]
+    },
+    "CoastalFishing_IntervalNotify": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.CoastalFishing_IntervalNotify.label",
+      "description": "$option.CoastalFishing_IntervalNotify.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "option": [
+            "CoastalFishing_IntervalMinutes"
+          ]
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off"
+        }
+      ]
+    },
+    "CoastalFishing_IntervalMinutes": {
+      "type": "input",
+      "label": "$option.CoastalFishing_IntervalMinutes.label",
+      "inputs": [
+        {
+          "name": "minutes",
+          "label": "$option.CoastalFishing_IntervalMinutes.label",
+          "default": "30",
+          "pipeline_type": "int",
+          "verify": "^[1-9][0-9]{0,3}$",
+          "pattern_msg": "$option.CoastalFishing_IntervalMinutes.error"
+        }
+      ]
+    },
+    "CoastalFishing_NoCatchStop": {
+      "type": "input",
+      "advanced": true,
+      "label": "$option.CoastalFishing_NoCatchStop.label",
+      "description": "$option.CoastalFishing_NoCatchStop.description",
+      "inputs": [
+        {
+          "name": "minutes",
+          "label": "$option.CoastalFishing_NoCatchStop.input.minutes.label",
+          "default": "5",
+          "pipeline_type": "int",
+          "verify": "^(?:0|[1-9][0-9]{0,2})$",
+          "pattern_msg": "$option.CoastalFishing_NoCatchStop.input.minutes.pattern_msg"
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_CoastalFishing": {
+          "custom_action_param": {
+            "no_catch_stop_minutes": "{minutes}"
+          }
+        }
+      }
+    },
+    "CoastalFishing_AutoEat": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.Fishing_AutoEat.label",
+      "description": "$option.CoastalFishing_AutoEat.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on_recommended",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "auto_eat": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "auto_eat": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_RecordHarvest": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.Fishing_RecordHarvest.label",
+      "description": "$option.Fishing_RecordHarvest.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on_recommended",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "record_harvest": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "record_harvest": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_AutoRecover": {
+      "type": "switch",
+      "label": "$option.CoastalFishing_AutoRecover.label",
+      "description": "$option.CoastalFishing_AutoRecover.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "option": [
+            "CoastalFishing_UseStarCode"
+          ],
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "auto_recover": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "auto_recover": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_UseStarCode": {
+      "type": "switch",
+      "label": "$option.AutoRecovery_UseStarCode.label",
+      "description": "$option.AutoRecovery_UseStarCode.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "option": [
+            "CoastalFishing_StarCode"
+          ],
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "use_star_code": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "use_star_code": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_StarCode": {
+      "type": "input",
+      "label": "$option.StarVisit_Code.label",
+      "description": "$option.StarVisit_Code.description",
+      "inputs": [
+        {
+          "name": "star_code",
+          "label": "$option.StarVisit_Code.label",
+          "password": true,
+          "default": ""
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_CoastalFishing": {
+          "custom_action_param": {
+            "star_code": "{star_code}"
+          }
+        }
+      }
+    },
+    "CoastalFishing_AutoRadiantScreenshot": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.CoastalFishing_AutoRadiantScreenshot.label",
+      "description": "$option.CoastalFishing_AutoRadiantScreenshot.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "option": [
+            "CoastalFishing_RadiantScreenshotDir",
+            "CoastalFishing_RadiantScreenshotMaskUid"
+          ],
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "auto_radiant_screenshot": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "auto_radiant_screenshot": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_RadiantScreenshotDir": {
+      "type": "input",
+      "label": "$option.CoastalFishing_RadiantScreenshotDir.label",
+      "description": "$option.CoastalFishing_RadiantScreenshotDir.description",
+      "inputs": [
+        {
+          "name": "directory",
+          "default": "",
+          "placeholder": "screenshots/fishing",
+          "input_type": "directory",
+          "pipeline_type": "string"
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_CoastalFishing": {
+          "custom_action_param": {
+            "radiant_screenshot_dir": "{directory}"
+          }
+        }
+      }
+    },
+    "CoastalFishing_RadiantScreenshotMaskUid": {
+      "type": "switch",
+      "label": "$option.CoastalFishing_RadiantScreenshotMaskUid.label",
+      "description": "$option.CoastalFishing_RadiantScreenshotMaskUid.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "radiant_screenshot_mask_uid": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "radiant_screenshot_mask_uid": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_AutoClaimFootprints": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.Fishing_AutoClaimFootprints.label",
+      "description": "$option.CoastalFishing_AutoClaimFootprints.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "option": [
+            "CoastalFishing_AutoClaimFootprintsMode"
+          ],
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "auto_claim_footprints": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "auto_claim_footprints": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_AutoClaimFootprintsMode": {
+      "type": "select",
+      "label": "$option.Fishing_AutoClaimFootprintsMode.label",
+      "description": "$option.Fishing_AutoClaimFootprintsMode.description",
+      "default_case": "realtime",
+      "cases": [
+        {
+          "name": "realtime",
+          "label": "$option.Fishing_AutoClaimFootprintsMode.case.realtime",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "auto_claim_footprints_mode": "realtime"
+              }
+            }
+          }
+        },
+        {
+          "name": "scheduled",
+          "label": "$option.Fishing_AutoClaimFootprintsMode.case.scheduled",
+          "option": [
+            "CoastalFishing_AutoClaimFootprintsTime"
+          ],
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "auto_claim_footprints_mode": "scheduled"
+              }
+            }
+          }
+        },
+        {
+          "name": "periodic",
+          "label": "$option.Fishing_AutoClaimFootprintsMode.case.periodic",
+          "option": [
+            "CoastalFishing_AutoClaimFootprintsInterval"
+          ],
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "auto_claim_footprints_mode": "periodic"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_AutoClaimFootprintsTime": {
+      "type": "input",
+      "label": "$option.Fishing_AutoClaimFootprintsTime.label",
+      "description": "$option.Fishing_AutoClaimFootprintsTime.description",
+      "inputs": [
+        {
+          "name": "time",
+          "label": "$option.Fishing_AutoClaimFootprintsTime.input.time.label",
+          "default": "05:50",
+          "placeholder": "05:50",
+          "input_type": "time",
+          "pipeline_type": "string",
+          "verify": "^\\s*(?:[01]?[0-9]|2[0-3]):[0-5][0-9]\\s*$",
+          "pattern_msg": "$option.Fishing_AutoClaimFootprintsTime.pattern_msg"
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_CoastalFishing": {
+          "custom_action_param": {
+            "auto_claim_footprints_time": "{time}"
+          }
+        }
+      }
+    },
+    "CoastalFishing_AutoClaimFootprintsInterval": {
+      "type": "select",
+      "label": "$option.Fishing_AutoClaimFootprintsInterval.label",
+      "description": "$option.Fishing_AutoClaimFootprintsInterval.description",
+      "default_case": "hourly",
+      "cases": [
+        {
+          "name": "hourly",
+          "label": "$option.Fishing_AutoClaimFootprintsInterval.case.hourly",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "auto_claim_footprints_interval_minutes": 60
+              }
+            }
+          }
+        },
+        {
+          "name": "half_hourly",
+          "label": "$option.Fishing_AutoClaimFootprintsInterval.case.half_hourly",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "auto_claim_footprints_interval_minutes": 30
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_TargetQuality": {
+      "type": "select",
+      "label": "$option.Fishing_TargetQuality.label",
+      "description": "$option.CoastalFishing_TargetQuality.description",
+      "default_case": "all",
+      "cases": [
+        {
+          "name": "all",
+          "label": "$option.Fishing_TargetQuality.case.all",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "target_quality": "all"
+              }
+            }
+          }
+        },
+        {
+          "name": "gold_priority",
+          "label": "$option.Fishing_TargetQuality.case.gold_priority",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "target_quality": "gold_priority"
+              }
+            }
+          }
+        },
+        {
+          "name": "gold_only",
+          "label": "$option.CoastalFishing_TargetQuality.case.gold_only",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "target_quality": "gold_only"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_MotionLead": {
+      "type": "switch",
+      "label": "$option.Fishing_MotionLead.label",
+      "description": "$option.Fishing_MotionLead.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "motion_lead": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "motion_lead": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_CastStrategy": {
+      "type": "select",
+      "label": "$option.CoastalFishing_CastStrategy.label",
+      "description": "$option.CoastalFishing_CastStrategy.description",
+      "default_case": "flick_cast",
+      "cases": [
+        {
+          "name": "flick_cast",
+          "label": "$option.CoastalFishing_CastStrategy.case.flick_cast",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "cast_strategy": "flick_cast"
+              }
+            }
+          }
+        },
+        {
+          "name": "center_recheck",
+          "label": "$option.CoastalFishing_CastStrategy.case.center_recheck",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "cast_strategy": "center_recheck"
+              }
+            }
+          }
+        },
+        {
+          "name": "adaptive_flick",
+          "label": "$option.CoastalFishing_CastStrategy.case.adaptive_flick",
+          "option": ["CoastalFishing_MotionLead"],
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "cast_strategy": "adaptive_flick"
+              }
+            }
+          }
+        },
+        {
+          "name": "independent_reticle",
+          "label": "$option.CoastalFishing_CastStrategy.case.independent_reticle",
+          "option": [
+            "CoastalFishing_CastAimAutoCalibrate",
+            "CoastalFishing_CastAimAdaptivePredict"
+          ],
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "cast_strategy": "independent_reticle"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_PierBypassMode": {
+      "type": "select",
+      "advanced": true,
+      "label": "$option.CoastalFishing_PierBypassMode.label",
+      "description": "$option.CoastalFishing_PierBypassMode.description",
+      "default_case": "contour_2d",
+      "cases": [
+        {
+          "name": "contour_2d",
+          "label": "$option.CoastalFishing_PierBypassMode.case.contour_2d",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "pier_bypass_mode": "contour_2d"
+              }
+            }
+          }
+        },
+        {
+          "name": "3dof",
+          "label": "$option.CoastalFishing_PierBypassMode.case.3dof",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "pier_bypass_mode": "3dof"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_SprintMode": {
+      "type": "select",
+      "label": "$option.CoastalFishing_SprintMode.label",
+      "description": "$option.CoastalFishing_SprintMode.description",
+      "default_case": "smart",
+      "cases": [
+        {
+          "name": "smart",
+          "label": "$option.CoastalFishing_SprintMode.case.smart",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "always_sprint": false
+              }
+            }
+          }
+        },
+        {
+          "name": "always",
+          "label": "$option.CoastalFishing_SprintMode.case.always",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "always_sprint": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BazaarFishing_MaxCatches": {
+      "type": "select",
+      "label": "$option.CoastalFishing_MaxCatches.label",
+      "description": "$option.BazaarFishing_MaxCatches.description",
+      "default_case": "unlimited",
+      "cases": [
+        {
+          "name": "unlimited",
+          "label": "$option.BazaarFishing_MaxCatches.case.unlimited",
+          "pipeline_override": {
+            "MaaPetit_BazaarBridgeFishing": {
+              "custom_action_param": {
+                "max_catches": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "20",
+          "label": "$option.Fishing_Catches.case.20",
+          "pipeline_override": {
+            "MaaPetit_BazaarBridgeFishing": {
+              "custom_action_param": {
+                "max_catches": 20
+              }
+            }
+          }
+        },
+        {
+          "name": "50",
+          "label": "$option.Fishing_Catches.case.50",
+          "pipeline_override": {
+            "MaaPetit_BazaarBridgeFishing": {
+              "custom_action_param": {
+                "max_catches": 50
+              }
+            }
+          }
+        },
+        {
+          "name": "100",
+          "label": "$option.Fishing_Catches.case.100",
+          "pipeline_override": {
+            "MaaPetit_BazaarBridgeFishing": {
+              "custom_action_param": {
+                "max_catches": 100
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BazaarFishing_AutoEat": {
+      "type": "switch",
+      "label": "$option.Fishing_AutoEat.label",
+      "description": "$option.BazaarFishing_AutoEat.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on_recommended",
+          "pipeline_override": {
+            "MaaPetit_BazaarBridgeFishing": {
+              "custom_action_param": {
+                "auto_eat": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_BazaarBridgeFishing": {
+              "custom_action_param": {
+                "auto_eat": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BazaarFishing_IntervalNotify": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.CoastalFishing_IntervalNotify.label",
+      "description": "$option.BazaarFishing_IntervalNotify.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "option": [
+            "BazaarFishing_IntervalMinutes"
+          ]
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off"
+        }
+      ]
+    },
+    "BazaarFishing_IntervalMinutes": {
+      "type": "input",
+      "label": "$option.CoastalFishing_IntervalMinutes.label",
+      "inputs": [
+        {
+          "name": "minutes",
+          "label": "$option.CoastalFishing_IntervalMinutes.label",
+          "default": "30",
+          "pipeline_type": "int",
+          "verify": "^[1-9][0-9]{0,3}$",
+          "pattern_msg": "$option.CoastalFishing_IntervalMinutes.error"
+        }
+      ]
+    },
+    "BazaarFishing_RecordHarvest": {
+      "type": "switch",
+      "label": "$option.Fishing_RecordHarvest.label",
+      "description": "$option.Fishing_RecordHarvest.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on_recommended",
+          "pipeline_override": {
+            "MaaPetit_BazaarBridgeFishing": {
+              "custom_action_param": {
+                "record_harvest": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_BazaarBridgeFishing": {
+              "custom_action_param": {
+                "record_harvest": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BazaarFishing_AvoidCompetition": {
+      "type": "switch",
+      "label": "$option.BazaarFishing_AvoidCompetition.label",
+      "description": "$option.BazaarFishing_AvoidCompetition.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on_recommended",
+          "pipeline_override": {
+            "MaaPetit_BazaarBridgeFishing": {
+              "custom_action_param": {
+                "avoid_competition": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_BazaarBridgeFishing": {
+              "custom_action_param": {
+                "avoid_competition": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_MaxCatches": {
+      "type": "select",
+      "label": "$option.CoastalFishing_MaxCatches.label",
+      "description": "$option.InlandLakeFishing_MaxCatches.description",
+      "default_case": "unlimited",
+      "cases": [
+        {
+          "name": "unlimited",
+          "label": "$option.CoastalFishing_MaxCatches.case.unlimited",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "max_catches": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "20",
+          "label": "$option.Fishing_Catches.case.20",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "max_catches": 20
+              }
+            }
+          }
+        },
+        {
+          "name": "50",
+          "label": "$option.Fishing_Catches.case.50",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "max_catches": 50
+              }
+            }
+          }
+        },
+        {
+          "name": "100",
+          "label": "$option.Fishing_Catches.case.100",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "max_catches": 100
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_CustomStop": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.Fishing_CustomStop.label",
+      "description": "$option.CoastalFishing_CustomStop.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "option": [
+            "InlandLakeFishing_CustomStopLimits"
+          ],
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "custom_stop": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "custom_stop": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_CustomStopLimits": {
+      "type": "input",
+      "label": "$option.Fishing_CustomStopLimits.label",
+      "description": "$option.Fishing_CustomStopLimits.description",
+      "min_filled": 1,
+      "min_filled_msg": "$option.Fishing_CustomStopLimits.min_filled_msg",
+      "inputs": [
+        {
+          "name": "target_catches",
+          "label": "$option.Fishing_CustomStopLimits.input.target_catches.label",
+          "description": "$option.Fishing_CustomStopLimits.input.target_catches.description",
+          "default": "",
+          "placeholder": "20",
+          "pipeline_type": "int",
+          "verify": "^[1-9][0-9]*$",
+          "pattern_msg": "$option.Fishing_CustomStopLimits.input.positive_int.pattern_msg"
+        },
+        {
+          "name": "max_duration_minutes",
+          "label": "$option.Fishing_CustomStopLimits.input.max_duration_minutes.label",
+          "description": "$option.Fishing_CustomStopLimits.input.max_duration_minutes.description",
+          "default": "",
+          "placeholder": "30",
+          "pipeline_type": "int",
+          "verify": "^[1-9][0-9]*$",
+          "pattern_msg": "$option.Fishing_CustomStopLimits.input.positive_int.pattern_msg"
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_InlandLakeFishing": {
+          "custom_action_param": {
+            "custom_target_catches": "{target_catches}",
+            "custom_max_duration_minutes": "{max_duration_minutes}"
+          }
+        }
+      }
+    },
+    "InlandLakeFishing_IntervalNotify": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.CoastalFishing_IntervalNotify.label",
+      "description": "$option.InlandLakeFishing_IntervalNotify.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "option": [
+            "InlandLakeFishing_IntervalMinutes"
+          ]
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off"
+        }
+      ]
+    },
+    "InlandLakeFishing_IntervalMinutes": {
+      "type": "input",
+      "label": "$option.CoastalFishing_IntervalMinutes.label",
+      "inputs": [
+        {
+          "name": "minutes",
+          "label": "$option.CoastalFishing_IntervalMinutes.label",
+          "default": "30",
+          "pipeline_type": "int",
+          "verify": "^[1-9][0-9]{0,3}$",
+          "pattern_msg": "$option.CoastalFishing_IntervalMinutes.error"
+        }
+      ]
+    },
+    "InlandLakeFishing_NoCatchStop": {
+      "type": "input",
+      "advanced": true,
+      "label": "$option.CoastalFishing_NoCatchStop.label",
+      "description": "$option.CoastalFishing_NoCatchStop.description",
+      "inputs": [
+        {
+          "name": "minutes",
+          "label": "$option.CoastalFishing_NoCatchStop.input.minutes.label",
+          "default": "5",
+          "pipeline_type": "int",
+          "verify": "^(?:0|[1-9][0-9]{0,2})$",
+          "pattern_msg": "$option.CoastalFishing_NoCatchStop.input.minutes.pattern_msg"
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_InlandLakeFishing": {
+          "custom_action_param": {
+            "no_catch_stop_minutes": "{minutes}"
+          }
+        }
+      }
+    },
+    "InlandLakeFishing_TargetQuality": {
+      "type": "select",
+      "label": "$option.Fishing_TargetQuality.label",
+      "description": "$option.InlandLakeFishing_TargetQuality.description",
+      "default_case": "all",
+      "cases": [
+        {
+          "name": "all",
+          "label": "$option.Fishing_TargetQuality.case.all",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "target_quality": "all"
+              }
+            }
+          }
+        },
+        {
+          "name": "gold_priority",
+          "label": "$option.Fishing_TargetQuality.case.gold_priority",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "target_quality": "gold_priority"
+              }
+            }
+          }
+        },
+        {
+          "name": "gold_only",
+          "label": "$option.CoastalFishing_TargetQuality.case.gold_only",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "target_quality": "gold_only"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_PatrolStrategy": {
+      "type": "select",
+      "label": "$option.InlandLakeFishing_PatrolStrategy.label",
+      "description": "$option.InlandLakeFishing_PatrolStrategy.description",
+      "default_case": "white_line",
+      "cases": [
+        {
+          "name": "white_line",
+          "label": "$option.InlandLakeFishing_PatrolStrategy.case.white_line",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "patrol_strategy": "white_line"
+              }
+            }
+          }
+        },
+        {
+          "name": "white_line_legacy",
+          "label": "$option.InlandLakeFishing_PatrolStrategy.case.white_line_legacy",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "patrol_strategy": "white_line_legacy"
+              }
+            }
+          }
+        },
+        {
+          "name": "water_edge",
+          "label": "$option.InlandLakeFishing_PatrolStrategy.case.water_edge",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "patrol_strategy": "water_edge"
+              }
+            }
+          }
+        },
+        {
+          "name": "inner_bank",
+          "label": "$option.InlandLakeFishing_PatrolStrategy.case.inner_bank",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "patrol_strategy": "inner_bank"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_MotionLead": {
+      "type": "switch",
+      "label": "$option.Fishing_MotionLead.label",
+      "description": "$option.Fishing_MotionLead.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "motion_lead": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "motion_lead": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_CastStrategy": {
+      "type": "select",
+      "label": "$option.CoastalFishing_CastStrategy.label",
+      "description": "$option.InlandLakeFishing_CastStrategy.description",
+      "default_case": "predictive_flick",
+      "cases": [
+        {
+          "name": "predictive_flick",
+          "label": "$option.InlandLakeFishing_CastStrategy.case.predictive_flick",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "cast_strategy": "predictive_flick"
+              }
+            }
+          }
+        },
+        {
+          "name": "flick_cast",
+          "label": "$option.CoastalFishing_CastStrategy.case.flick_cast",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "cast_strategy": "flick_cast"
+              }
+            }
+          }
+        },
+        {
+          "name": "center_recheck",
+          "label": "$option.CoastalFishing_CastStrategy.case.center_recheck",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "cast_strategy": "center_recheck"
+              }
+            }
+          }
+        },
+        {
+          "name": "adaptive_flick",
+          "label": "$option.CoastalFishing_CastStrategy.case.adaptive_flick",
+          "option": ["InlandLakeFishing_MotionLead"],
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "cast_strategy": "adaptive_flick"
+              }
+            }
+          }
+        },
+        {
+          "name": "independent_reticle",
+          "label": "$option.CoastalFishing_CastStrategy.case.independent_reticle",
+          "option": [
+            "InlandLakeFishing_CastAimAutoCalibrate",
+            "InlandLakeFishing_CastAimAdaptivePredict"
+          ],
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "cast_strategy": "independent_reticle"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_LineModel": {
+      "type": "select",
+      "advanced": true,
+      "label": "$option.InlandLakeFishing_LineModel.label",
+      "description": "$option.InlandLakeFishing_LineModel.description",
+      "default_case": "v7",
+      "cases": [
+        {
+          "name": "v7",
+          "label": "$option.InlandLakeFishing_LineModel.case.v7",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "line_model": "v7"
+              }
+            }
+          }
+        },
+        {
+          "name": "v6",
+          "label": "$option.InlandLakeFishing_LineModel.case.v6",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "line_model": "v6"
+              }
+            }
+          }
+        },
+        {
+          "name": "v4",
+          "label": "$option.InlandLakeFishing_LineModel.case.v4",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "line_model": "v4"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_RouteEndMode": {
+      "type": "select",
+      "label": "$option.InlandLakeFishing_RouteEndMode.label",
+      "description": "$option.InlandLakeFishing_RouteEndMode.description",
+      "default_case": "turnaround",
+      "cases": [
+        {
+          "name": "turnaround",
+          "label": "$option.InlandLakeFishing_RouteEndMode.case.turnaround",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "route_end_mode": "turnaround"
+              }
+            }
+          }
+        },
+        {
+          "name": "stop",
+          "label": "$option.InlandLakeFishing_RouteEndMode.case.stop",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "route_end_mode": "stop"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_FastBite": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.InlandLakeFishing_FastBite.label",
+      "description": "$option.InlandLakeFishing_FastBite.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "fast_bite": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "fast_bite": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_EnableSprint": {
+      "type": "switch",
+      "label": "$option.InlandLakeFishing_EnableSprint.label",
+      "description": "$option.InlandLakeFishing_EnableSprint.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "enable_sprint": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "enable_sprint": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_AutoJump": {
+      "type": "switch",
+      "label": "$option.InlandLakeFishing_AutoJump.label",
+      "description": "$option.InlandLakeFishing_AutoJump.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "auto_jump": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "auto_jump": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_SunHours": {
+      "type": "input",
+      "advanced": true,
+      "label": "$option.TreeChopping_SunHours.label",
+      "description": "$option.TreeChopping_SunHours.description",
+      "inputs": [
+        {
+          "name": "sunrise",
+          "label": "$option.TreeChopping_SunHours.input.sunrise.label",
+          "default": "07:00",
+          "placeholder": "07:00",
+          "verify": "^\\s*([01]?[0-9]|2[0-3])(:[0-5][0-9])?\\s*$",
+          "pattern_msg": "$option.TreeChopping_SunHours.pattern_msg"
+        },
+        {
+          "name": "sunset",
+          "label": "$option.TreeChopping_SunHours.input.sunset.label",
+          "default": "16:00",
+          "placeholder": "16:00",
+          "verify": "^\\s*([01]?[0-9]|2[0-3])(:[0-5][0-9])?\\s*$",
+          "pattern_msg": "$option.TreeChopping_SunHours.pattern_msg"
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_InlandLakeFishing": {
+          "custom_action_param": {
+            "sunrise": "{sunrise}",
+            "sunset": "{sunset}"
+          }
+        }
+      }
+    },
+    "InlandLakeFishing_AutoEat": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.Fishing_AutoEat.label",
+      "description": "$option.CoastalFishing_AutoEat.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on_recommended",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "auto_eat": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "auto_eat": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_RecordHarvest": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.Fishing_RecordHarvest.label",
+      "description": "$option.Fishing_RecordHarvest.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on_recommended",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "record_harvest": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "record_harvest": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_AutoRadiantScreenshot": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.CoastalFishing_AutoRadiantScreenshot.label",
+      "description": "$option.CoastalFishing_AutoRadiantScreenshot.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "option": [
+            "InlandLakeFishing_RadiantScreenshotDir",
+            "InlandLakeFishing_RadiantScreenshotMaskUid"
+          ],
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "auto_radiant_screenshot": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "auto_radiant_screenshot": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_RadiantScreenshotDir": {
+      "type": "input",
+      "label": "$option.CoastalFishing_RadiantScreenshotDir.label",
+      "description": "$option.CoastalFishing_RadiantScreenshotDir.description",
+      "inputs": [
+        {
+          "name": "directory",
+          "default": "",
+          "placeholder": "screenshots/fishing",
+          "input_type": "directory",
+          "pipeline_type": "string"
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_InlandLakeFishing": {
+          "custom_action_param": {
+            "radiant_screenshot_dir": "{directory}"
+          }
+        }
+      }
+    },
+    "InlandLakeFishing_RadiantScreenshotMaskUid": {
+      "type": "switch",
+      "label": "$option.CoastalFishing_RadiantScreenshotMaskUid.label",
+      "description": "$option.CoastalFishing_RadiantScreenshotMaskUid.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "radiant_screenshot_mask_uid": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "radiant_screenshot_mask_uid": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_KnockSound": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.InlandLakeFishing_KnockSound.label",
+      "description": "$option.InlandLakeFishing_KnockSound.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "option": [
+            "InlandLakeFishing_KnockSoundWait"
+          ],
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "knock_sound_gate": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "knock_sound_gate": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_KnockSoundWait": {
+      "type": "input",
+      "label": "$option.InlandLakeFishing_KnockSoundWait.label",
+      "description": "$option.InlandLakeFishing_KnockSoundWait.description",
+      "inputs": [
+        {
+          "name": "seconds",
+          "label": "$option.InlandLakeFishing_KnockSoundWait.input.seconds.label",
+          "default": "8",
+          "placeholder": "8",
+          "pipeline_type": "int",
+          "verify": "^(?:[4-9]|1[0-9]|20)$",
+          "pattern_msg": "$option.InlandLakeFishing_KnockSoundWait.input.seconds.pattern_msg"
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_InlandLakeFishing": {
+          "custom_action_param": {
+            "knock_silence_seconds": "{seconds}"
+          }
+        }
+      }
+    },
+    "InlandLakeFishing_AutoAcceptVisit": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.InlandLakeFishing_AutoAcceptVisit.label",
+      "description": "$option.InlandLakeFishing_AutoAcceptVisit.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "option": [
+            "InlandLakeFishing_VisitWhitelist"
+          ],
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "auto_accept_visit": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "auto_accept_visit": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_VisitWhitelist": {
+      "type": "input",
+      "label": "$option.InlandLakeFishing_VisitWhitelist.label",
+      "description": "$option.InlandLakeFishing_VisitWhitelist.description",
+      "inputs": [
+        {
+          "name": "keywords",
+          "label": "$option.InlandLakeFishing_VisitWhitelist.input.keywords.label",
+          "default": "",
+          "placeholder": "$option.InlandLakeFishing_VisitWhitelist.input.keywords.placeholder"
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_InlandLakeFishing": {
+          "custom_action_param": {
+            "visit_whitelist": "{keywords}"
+          }
+        }
+      }
+    },
+    "InlandLakeFishing_AutoClaimFootprints": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.Fishing_AutoClaimFootprints.label",
+      "description": "$option.CoastalFishing_AutoClaimFootprints.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "option": [
+            "InlandLakeFishing_AutoClaimFootprintsMode"
+          ],
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "auto_claim_footprints": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "auto_claim_footprints": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_AutoClaimFootprintsMode": {
+      "type": "select",
+      "label": "$option.Fishing_AutoClaimFootprintsMode.label",
+      "description": "$option.Fishing_AutoClaimFootprintsMode.description",
+      "default_case": "realtime",
+      "cases": [
+        {
+          "name": "realtime",
+          "label": "$option.Fishing_AutoClaimFootprintsMode.case.realtime",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "auto_claim_footprints_mode": "realtime"
+              }
+            }
+          }
+        },
+        {
+          "name": "scheduled",
+          "label": "$option.Fishing_AutoClaimFootprintsMode.case.scheduled",
+          "option": [
+            "InlandLakeFishing_AutoClaimFootprintsTime"
+          ],
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "auto_claim_footprints_mode": "scheduled"
+              }
+            }
+          }
+        },
+        {
+          "name": "periodic",
+          "label": "$option.Fishing_AutoClaimFootprintsMode.case.periodic",
+          "option": [
+            "InlandLakeFishing_AutoClaimFootprintsInterval"
+          ],
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "auto_claim_footprints_mode": "periodic"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_AutoClaimFootprintsTime": {
+      "type": "input",
+      "label": "$option.Fishing_AutoClaimFootprintsTime.label",
+      "description": "$option.Fishing_AutoClaimFootprintsTime.description",
+      "inputs": [
+        {
+          "name": "time",
+          "label": "$option.Fishing_AutoClaimFootprintsTime.input.time.label",
+          "default": "05:50",
+          "placeholder": "05:50",
+          "input_type": "time",
+          "pipeline_type": "string",
+          "verify": "^\\s*(?:[01]?[0-9]|2[0-3]):[0-5][0-9]\\s*$",
+          "pattern_msg": "$option.Fishing_AutoClaimFootprintsTime.pattern_msg"
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_InlandLakeFishing": {
+          "custom_action_param": {
+            "auto_claim_footprints_time": "{time}"
+          }
+        }
+      }
+    },
+    "InlandLakeFishing_AutoClaimFootprintsInterval": {
+      "type": "select",
+      "label": "$option.Fishing_AutoClaimFootprintsInterval.label",
+      "description": "$option.Fishing_AutoClaimFootprintsInterval.description",
+      "default_case": "hourly",
+      "cases": [
+        {
+          "name": "hourly",
+          "label": "$option.Fishing_AutoClaimFootprintsInterval.case.hourly",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "auto_claim_footprints_interval_minutes": 60
+              }
+            }
+          }
+        },
+        {
+          "name": "half_hourly",
+          "label": "$option.Fishing_AutoClaimFootprintsInterval.case.half_hourly",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "auto_claim_footprints_interval_minutes": 30
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalPatrolTest_Profile": {
+      "type": "select",
+      "label": "$option.CoastalPatrolTest_Profile.label",
+      "description": "$option.CoastalPatrolTest_Profile.description",
+      "default_case": "contour_2d",
+      "cases": [
+        {
+          "name": "contour_2d",
+          "label": "$option.CoastalPatrolTest_Profile.case.contour_2d",
+          "pipeline_override": {
+            "MaaPetit_CoastalPatrolTest": {
+              "custom_action_param": {
+                "patrol_only": true,
+                "patrol_profile": "contour_2d",
+                "auto_eat": false,
+                "record_harvest": false,
+                "coast_offset_px": 45
+              }
+            }
+          }
+        },
+        {
+          "name": "contour_2d_walk",
+          "label": "$option.CoastalPatrolTest_Profile.case.contour_2d_walk",
+          "pipeline_override": {
+            "MaaPetit_CoastalPatrolTest": {
+              "custom_action_param": {
+                "patrol_only": true,
+                "patrol_profile": "contour_2d_walk",
+                "auto_eat": false,
+                "record_harvest": false,
+                "coast_offset_px": 45
+              }
+            }
+          }
+        },
+        {
+          "name": "current",
+          "label": "$option.CoastalPatrolTest_Profile.case.current",
+          "pipeline_override": {
+            "MaaPetit_CoastalPatrolTest": {
+              "custom_action_param": {
+                "patrol_only": true,
+                "patrol_profile": "current",
+                "auto_eat": false,
+                "record_harvest": false,
+                "coast_offset_px": 45
+              }
+            }
+          }
+        },
+        {
+          "name": "no_sprint",
+          "label": "$option.CoastalPatrolTest_Profile.case.no_sprint",
+          "pipeline_override": {
+            "MaaPetit_CoastalPatrolTest": {
+              "custom_action_param": {
+                "patrol_only": true,
+                "patrol_profile": "no_sprint",
+                "auto_eat": false,
+                "record_harvest": false,
+                "coast_offset_px": 45
+              }
+            }
+          }
+        },
+        {
+          "name": "v0118",
+          "label": "$option.CoastalPatrolTest_Profile.case.v0118",
+          "pipeline_override": {
+            "MaaPetit_CoastalPatrolTest": {
+              "custom_action_param": {
+                "patrol_only": true,
+                "patrol_profile": "v0118",
+                "auto_eat": false,
+                "record_harvest": false,
+                "coast_offset_px": 45
+              }
+            }
+          }
+        },
+        {
+          "name": "v0117",
+          "label": "$option.CoastalPatrolTest_Profile.case.v0117",
+          "pipeline_override": {
+            "MaaPetit_CoastalPatrolTest": {
+              "custom_action_param": {
+                "patrol_only": true,
+                "patrol_profile": "v0117",
+                "auto_eat": false,
+                "record_harvest": false,
+                "coast_offset_px": 45
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PierBypassTest_Mode": {
+      "type": "select",
+      "label": "$option.CoastalFishing_PierBypassMode.label",
+      "description": "$option.CoastalFishing_PierBypassMode.description",
+      "default_case": "contour_2d",
+      "cases": [
+        {
+          "name": "contour_2d",
+          "label": "$option.CoastalFishing_PierBypassMode.case.contour_2d",
+          "pipeline_override": {
+            "MaaPetit_PierBypassTest": {
+              "custom_action_param": {
+                "pier_bypass_mode": "contour_2d"
+              }
+            }
+          }
+        },
+        {
+          "name": "3dof",
+          "label": "$option.CoastalFishing_PierBypassMode.case.3dof",
+          "pipeline_override": {
+            "MaaPetit_PierBypassTest": {
+              "custom_action_param": {
+                "pier_bypass_mode": "3dof"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "PierBypassTest_PostPassDistance": {
+      "type": "select",
+      "label": "$option.PierBypassTest_PostPassDistance.label",
+      "description": "$option.PierBypassTest_PostPassDistance.description",
+      "default_case": "normal",
+      "cases": [
+        {
+          "name": "short",
+          "label": "$option.PierBypassTest_PostPassDistance.case.short",
+          "pipeline_override": {
+            "MaaPetit_PierBypassTest": {
+              "custom_action_param": {
+                "patrol_only": true,
+                "pier_shuttle_test": true,
+                "shuttle_post_pass_s": 1.8,
+                "patrol_profile": "contour_2d",
+                "auto_eat": false,
+                "record_harvest": false,
+                "coast_offset_px": 45
+              }
+            }
+          }
+        },
+        {
+          "name": "normal",
+          "label": "$option.PierBypassTest_PostPassDistance.case.normal",
+          "pipeline_override": {
+            "MaaPetit_PierBypassTest": {
+              "custom_action_param": {
+                "patrol_only": true,
+                "pier_shuttle_test": true,
+                "shuttle_post_pass_s": 2.5,
+                "patrol_profile": "contour_2d",
+                "auto_eat": false,
+                "record_harvest": false,
+                "coast_offset_px": 45
+              }
+            }
+          }
+        },
+        {
+          "name": "long",
+          "label": "$option.PierBypassTest_PostPassDistance.case.long",
+          "pipeline_override": {
+            "MaaPetit_PierBypassTest": {
+              "custom_action_param": {
+                "patrol_only": true,
+                "pier_shuttle_test": true,
+                "shuttle_post_pass_s": 4.0,
+                "patrol_profile": "contour_2d",
+                "auto_eat": false,
+                "record_harvest": false,
+                "coast_offset_px": 45
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Inspect_Tag": {
+      "type": "input",
+      "label": "$option.Inspect_Tag.label",
+      "description": "$option.Inspect_Tag.description",
+      "inputs": [
+        {
+          "name": "tag",
+          "label": "$option.Inspect_Tag.input.tag.label",
+          "default": "fishing"
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_InspectUI": {
+          "custom_action_param": {
+            "tag": "{tag}"
+          }
+        }
+      }
+    },
+    "CoastalFishing_CastAimAutoCalibrate": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.CoastalFishing_CastAimAutoCalibrate.label",
+      "description": "$option.CoastalFishing_CastAimAutoCalibrate.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "cast_aim_auto_calibrate": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "cast_aim_auto_calibrate": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_CastAimAutoCalibrate": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.InlandLakeFishing_CastAimAutoCalibrate.label",
+      "description": "$option.InlandLakeFishing_CastAimAutoCalibrate.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "cast_aim_auto_calibrate": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "cast_aim_auto_calibrate": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CoastalFishing_CastAimAdaptivePredict": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.CoastalFishing_CastAimAdaptivePredict.label",
+      "description": "$option.CoastalFishing_CastAimAdaptivePredict.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "cast_aim_adaptive_predict": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_CoastalFishing": {
+              "custom_action_param": {
+                "cast_aim_adaptive_predict": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "InlandLakeFishing_CastAimAdaptivePredict": {
+      "type": "switch",
+      "advanced": true,
+      "label": "$option.InlandLakeFishing_CastAimAdaptivePredict.label",
+      "description": "$option.InlandLakeFishing_CastAimAdaptivePredict.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "cast_aim_adaptive_predict": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_InlandLakeFishing": {
+              "custom_action_param": {
+                "cast_aim_adaptive_predict": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "task": [
+    {
+      "name": "fishing_coastal",
+      "label": "$task.fishing_coastal.label",
+      "description": "$task.fishing_coastal.description",
+      "group": [
+        "periodic"
+      ],
+      "default_check": false,
+      "entry": "MaaPetit_CoastalFishing",
+      "controller": [
+        "petit_windows",
+        "petit_linux_gamescope",
+        "petit_linux_portal",
+        "petit_macos"
+      ],
+      "option": [
+        "CoastalFishing_MaxCatches",
+        "CoastalFishing_CustomStop",
+        "CoastalFishing_NoCatchStop",
+        "CoastalFishing_AutoRecover",
+        "CoastalFishing_IntervalNotify",
+        "SharedFishing_NoCatchNotify",
+        "CoastalFishing_TargetQuality",
+        "CoastalFishing_CastStrategy",
+        "CoastalFishing_PierBypassMode",
+        "CoastalFishing_SprintMode",
+        "CoastalFishing_AutoEat",
+        "CoastalFishing_RecordHarvest",
+        "CoastalFishing_AutoRadiantScreenshot",
+        "CoastalFishing_AutoClaimFootprints"
+      ]
+    },
+    {
+      "name": "fishing_bazaar_bridge",
+      "label": "$task.fishing_bazaar_bridge.label",
+      "description": "$task.fishing_bazaar_bridge.description",
+      "group": [
+        "periodic"
+      ],
+      "default_check": false,
+      "entry": "MaaPetit_BazaarBridgeFishing",
+      "controller": [
+        "petit_windows",
+        "petit_linux_gamescope",
+        "petit_linux_portal",
+        "petit_macos"
+      ],
+      "option": [
+        "BazaarFishing_MaxCatches",
+        "BazaarFishing_AvoidCompetition",
+        "BazaarFishing_IntervalNotify",
+        "SharedFishing_NoCatchNotify",
+        "BazaarFishing_AutoEat",
+        "BazaarFishing_RecordHarvest"
+      ]
+    },
+    {
+      "name": "fishing_inland_lake",
+      "label": "$task.fishing_inland_lake.label",
+      "description": "$task.fishing_inland_lake.description",
+      "group": [
+        "periodic"
+      ],
+      "default_check": false,
+      "entry": "MaaPetit_InlandLakeFishing",
+      "controller": [
+        "petit_windows",
+        "petit_linux_gamescope",
+        "petit_linux_portal",
+        "petit_macos"
+      ],
+      "option": [
+        "InlandLakeFishing_MaxCatches",
+        "InlandLakeFishing_CustomStop",
+        "InlandLakeFishing_IntervalNotify",
+        "SharedFishing_NoCatchNotify",
+        "InlandLakeFishing_NoCatchStop",
+        "InlandLakeFishing_TargetQuality",
+        "InlandLakeFishing_PatrolStrategy",
+        "InlandLakeFishing_CastStrategy",
+        "InlandLakeFishing_LineModel",
+        "InlandLakeFishing_RouteEndMode",
+        "InlandLakeFishing_FastBite",
+        "InlandLakeFishing_EnableSprint",
+        "InlandLakeFishing_AutoJump",
+        "InlandLakeFishing_SunHours",
+        "InlandLakeFishing_AutoEat",
+        "InlandLakeFishing_RecordHarvest",
+        "InlandLakeFishing_AutoRadiantScreenshot",
+        "InlandLakeFishing_AutoClaimFootprints",
+        "InlandLakeFishing_KnockSound",
+        "InlandLakeFishing_AutoAcceptVisit"
+      ]
+    },
+    {
+      "name": "coastal_patrol_test",
+      "label": "$task.coastal_patrol_test.label",
+      "description": "$task.coastal_patrol_test.description",
+      "group": [
+        "developer"
+      ],
+      "developer_only": true,
+      "default_check": false,
+      "entry": "MaaPetit_CoastalPatrolTest",
+      "controller": [
+        "petit_windows",
+        "petit_linux_gamescope",
+        "petit_linux_portal",
+        "petit_macos"
+      ],
+      "option": [
+        "CoastalPatrolTest_Profile"
+      ]
+    },
+    {
+      "name": "pier_bypass_test",
+      "label": "$task.pier_bypass_test.label",
+      "description": "$task.pier_bypass_test.description",
+      "group": [
+        "developer"
+      ],
+      "developer_only": true,
+      "default_check": false,
+      "entry": "MaaPetit_PierBypassTest",
+      "controller": [
+        "petit_windows",
+        "petit_linux_gamescope",
+        "petit_linux_portal",
+        "petit_macos"
+      ],
+      "option": [
+        "PierBypassTest_Mode",
+        "PierBypassTest_PostPassDistance"
+      ]
+    },
+    {
+      "name": "inspect_daily_ui",
+      "label": "$task.inspect_daily_ui.label",
+      "description": "$task.inspect_daily_ui.description",
+      "group": [
+        "developer"
+      ],
+      "developer_only": true,
+      "default_check": false,
+      "entry": "MaaPetit_InspectUI",
+      "controller": [
+        "petit_windows",
+        "petit_linux_gamescope",
+        "petit_linux_portal",
+        "petit_macos"
+      ],
+      "option": [
+        "Inspect_Tag"
+      ]
+    }
+  ]
+}

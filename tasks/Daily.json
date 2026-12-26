@@ -1,0 +1,592 @@
+{
+  "option": {
+    "Daily_Modules": {
+      "type": "checkbox",
+      "label": "$option.Daily_Modules.label",
+      "description": "$option.Daily_Modules.description",
+      "default_case": [
+        "vip_card",
+        "activity_center",
+        "daily_shop",
+        "little_corner",
+        "letter_box",
+        "lemi_footprints"
+      ],
+      "cases": [
+        {
+          "name": "vip_card",
+          "label": "$option.Daily_Modules.case.vip_card",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "modules": {
+                  "vip_card": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "activity_center",
+          "label": "$option.Daily_Modules.case.activity_center",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "modules": {
+                  "activity_center": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "daily_shop",
+          "label": "$option.Daily_Modules.case.daily_shop",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "modules": {
+                  "daily_shop": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "little_corner",
+          "label": "$option.Daily_Modules.case.little_corner",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "modules": {
+                  "little_corner": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "letter_box",
+          "label": "$option.Daily_Modules.case.letter_box",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "modules": {
+                  "letter_box": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "lemi_footprints",
+          "label": "$option.Daily_Modules.case.lemi_footprints",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "modules": {
+                  "lemi_footprints": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Daily_T1_Modules": {
+      "type": "checkbox",
+      "label": "$option.Daily_T1_Modules.label",
+      "description": "$option.Daily_T1_Modules.description",
+      "default_case": [
+        "scarecrow_farm",
+        "star_express",
+        "crop_market",
+        "galactic_bazaar",
+        "footprint_router"
+      ],
+      "cases": [
+        {
+          "name": "scarecrow_farm",
+          "label": "$option.Daily_T1_Modules.case.scarecrow_farm",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "modules": {
+                  "scarecrow_farm": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "star_express",
+          "label": "$option.Daily_T1_Modules.case.star_express",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "modules": {
+                  "star_express": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "crop_market",
+          "label": "$option.Daily_T1_Modules.case.crop_market",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "modules": {
+                  "crop_market": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "galactic_bazaar",
+          "label": "$option.Daily_T1_Modules.case.galactic_bazaar",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "modules": {
+                  "galactic_bazaar": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "footprint_router",
+          "label": "$option.Daily_T1_Modules.case.footprint_router",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "modules": {
+                  "footprint_router": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Daily_T2_Modules": {
+      "type": "checkbox",
+      "label": "$option.Daily_T2_Modules.label",
+      "description": "$option.Daily_T2_Modules.description",
+      "default_case": [],
+      "cases": [
+        {
+          "name": "rebel_stone",
+          "label": "$option.Daily_T2_Modules.case.rebel_stone",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "modules": {
+                  "rebel_stone": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "npc_social",
+          "label": "$option.Daily_T2_Modules.case.npc_social",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "modules": {
+                  "npc_social": true
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "luca_tree",
+          "label": "$option.Daily_T2_Modules.case.luca_tree",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "modules": {
+                  "luca_tree": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Daily_BuyStarAnchors": {
+      "type": "select",
+      "label": "$option.Daily_BuyStarAnchors.label",
+      "description": "$option.Daily_BuyStarAnchors.description",
+      "default_case": "0",
+      "cases": [
+        {
+          "name": "0",
+          "label": "$option.Daily_BuyStarAnchors.case.0",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "buy_star_anchors": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "1",
+          "label": "$option.Daily_BuyStarAnchors.case.1",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "buy_star_anchors": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "3",
+          "label": "$option.Daily_BuyStarAnchors.case.3",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "buy_star_anchors": 3
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Daily_CropMarketMinRatio": {
+      "type": "select",
+      "label": "$option.Daily_CropMarketMinRatio.label",
+      "description": "$option.Daily_CropMarketMinRatio.description",
+      "default_case": "0",
+      "cases": [
+        {
+          "name": "0",
+          "label": "$option.Daily_CropMarketMinRatio.case.0",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "crop_market_min_ratio": 0
+              }
+            },
+            "MaaPetit_CropMarket": {
+              "custom_action_param": {
+                "crop_market_min_ratio": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "150",
+          "label": "$option.Daily_CropMarketMinRatio.case.150",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "crop_market_min_ratio": 150
+              }
+            },
+            "MaaPetit_CropMarket": {
+              "custom_action_param": {
+                "crop_market_min_ratio": 150
+              }
+            }
+          }
+        },
+        {
+          "name": "200",
+          "label": "$option.Daily_CropMarketMinRatio.case.200",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "crop_market_min_ratio": 200
+              }
+            },
+            "MaaPetit_CropMarket": {
+              "custom_action_param": {
+                "crop_market_min_ratio": 200
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Daily_StarExpressMaxOrders": {
+      "type": "select",
+      "label": "$option.Daily_StarExpressMaxOrders.label",
+      "description": "$option.Daily_StarExpressMaxOrders.description",
+      "default_case": "3",
+      "cases": [
+        {
+          "name": "1",
+          "label": "$option.Daily_StarExpressMaxOrders.case.1",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "star_express_max_orders": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "2",
+          "label": "$option.Daily_StarExpressMaxOrders.case.2",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "star_express_max_orders": 2
+              }
+            }
+          }
+        },
+        {
+          "name": "3",
+          "label": "$option.Daily_StarExpressMaxOrders.case.3",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "star_express_max_orders": 3
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Daily_ReturnHome": {
+      "type": "switch",
+      "label": "$option.Daily_ReturnHome.label",
+      "description": "$option.Daily_ReturnHome.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "check_main_ui": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "check_main_ui": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Daily_SkipCompletedToday": {
+      "type": "switch",
+      "label": "$option.Daily_SkipCompletedToday.label",
+      "description": "$option.Daily_SkipCompletedToday.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "skip_completed_today": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "skip_completed_today": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Daily_LittleCornerBrowseCount": {
+      "type": "select",
+      "label": "$option.Daily_LittleCornerBrowseCount.label",
+      "description": "$option.Daily_LittleCornerBrowseCount.description",
+      "default_case": "5",
+      "cases": [
+        {
+          "name": "3",
+          "label": "$option.Daily_LittleCornerBrowseCount.case.3",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "little_corner_browse_count": 3
+              }
+            }
+          }
+        },
+        {
+          "name": "5",
+          "label": "$option.Daily_LittleCornerBrowseCount.case.5",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "little_corner_browse_count": 5
+              }
+            }
+          }
+        },
+        {
+          "name": "8",
+          "label": "$option.Daily_LittleCornerBrowseCount.case.8",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "little_corner_browse_count": 8
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Daily_DeleteReadMail": {
+      "type": "switch",
+      "label": "$option.Daily_DeleteReadMail.label",
+      "description": "$option.Daily_DeleteReadMail.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "delete_read_mail": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_DailyRoutine": {
+              "custom_action_param": {
+                "delete_read_mail": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "task": [
+    {
+      "name": "daily_routine",
+      "label": "$task.daily_routine.label",
+      "description": "$task.daily_routine.description",
+      "group": [
+        "daily"
+      ],
+      "developer_only": true,
+      "default_check": false,
+      "entry": "MaaPetit_DailyRoutine",
+      "controller": [
+        "petit_windows",
+        "petit_linux_gamescope",
+        "petit_linux_portal",
+        "petit_macos"
+      ],
+      "pipeline_override": {
+        "MaaPetit_DailyRoutine": {
+          "custom_action_param": {
+            "modules": {
+              "vip_card": false,
+              "activity_center": false,
+              "daily_shop": false,
+              "scarecrow_farm": false,
+              "star_express": false,
+              "crop_market": false,
+              "galactic_bazaar": false,
+              "footprint_router": false,
+              "rebel_stone": false,
+              "npc_social": false,
+              "luca_tree": false,
+              "little_corner": false,
+              "letter_box": false,
+              "lemi_footprints": false
+            }
+          }
+        }
+      },
+      "option": [
+        "Daily_Modules",
+        "Daily_T1_Modules",
+        "Daily_T2_Modules",
+        "Daily_BuyStarAnchors",
+        "Daily_CropMarketMinRatio",
+        "Daily_StarExpressMaxOrders",
+        "Daily_ReturnHome",
+        "Daily_SkipCompletedToday",
+        "Daily_LittleCornerBrowseCount",
+        "Daily_DeleteReadMail",
+        "GameKey_Phone",
+        "GameKey_Map",
+        "GameKey_Backpack",
+        "GameKey_Interact"
+      ]
+    },
+    {
+      "name": "crop_market_check",
+      "label": "$task.crop_market_check.label",
+      "description": "$task.crop_market_check.description",
+      "group": [
+        "daily"
+      ],
+      "developer_only": true,
+      "default_check": false,
+      "entry": "MaaPetit_CropMarket",
+      "controller": [
+        "petit_windows",
+        "petit_linux_gamescope",
+        "petit_linux_portal",
+        "petit_macos"
+      ],
+      "option": [
+        "Daily_CropMarketMinRatio",
+        "GameKey_Map",
+        "GameKey_Interact"
+      ]
+    },
+    {
+      "name": "galactic_bazaar_daily",
+      "label": "$task.galactic_bazaar_daily.label",
+      "description": "$task.galactic_bazaar_daily.description",
+      "group": [
+        "daily"
+      ],
+      "developer_only": true,
+      "default_check": false,
+      "entry": "MaaPetit_GalacticBazaar",
+      "controller": [
+        "petit_windows",
+        "petit_linux_gamescope",
+        "petit_linux_portal",
+        "petit_macos"
+      ],
+      "option": [
+        "GameKey_Map",
+        "GameKey_Phone"
+      ]
+    }
+  ]
+}

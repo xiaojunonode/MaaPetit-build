@@ -1,0 +1,719 @@
+{
+  "global_option": [
+    "AssistPickupMode",
+    "AssistPickupAllowPick",
+    "AssistPickupAllowHarvest",
+    "AssistPickupAllowSnowball",
+    "AssistPickupAllowOpen",
+    "AssistPickupWhitelist",
+    "AssistPickupBlacklist",
+    "AssistRhythmAudio"
+  ],
+  "setting": [
+    {
+      "name": "pickup_assist",
+      "label": "$setting.pickup_assist.label",
+      "description": "$setting.pickup_assist.description",
+      "option": [
+        "AssistPickupMode",
+        "AssistPickupAllowPick",
+        "AssistPickupAllowHarvest",
+        "AssistPickupAllowSnowball",
+        "AssistPickupAllowOpen",
+        "AssistPickupWhitelist",
+        "AssistPickupBlacklist"
+      ],
+      "default_expand": false
+    },
+    {
+      "name": "rhythm_assist",
+      "label": "$setting.rhythm_assist.label",
+      "description": "$setting.rhythm_assist.description",
+      "option": [
+        "AssistRhythmAudio"
+      ],
+      "default_expand": false
+    }
+  ],
+  "option": {
+    "AssistPickupMode": {
+      "type": "select",
+      "label": "$option.AssistPickupMode.label",
+      "description": "$option.AssistPickupMode.description",
+      "default_case": "tap",
+      "cases": [
+        {
+          "name": "tap",
+          "label": "$option.AssistPickupMode.case.tap",
+          "pipeline_override": {
+            "MaaPetit_Assist_PickupFilter": {
+              "custom_action_param": {
+                "mode": "tap"
+              }
+            }
+          }
+        },
+        {
+          "name": "hold",
+          "label": "$option.AssistPickupMode.case.hold",
+          "pipeline_override": {
+            "MaaPetit_Assist_PickupFilter": {
+              "custom_action_param": {
+                "mode": "hold"
+              }
+            }
+          }
+        },
+        {
+          "name": "step_forward",
+          "label": "$option.AssistPickupMode.case.step_forward",
+          "pipeline_override": {
+            "MaaPetit_Assist_PickupFilter": {
+              "custom_action_param": {
+                "mode": "step_forward"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistPickupAllowPick": {
+      "type": "switch",
+      "label": "$option.AssistPickupAllowPick.label",
+      "description": "$option.AssistPickupAllowPick.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on_recommended",
+          "pipeline_override": {
+            "MaaPetit_Assist_PickupFilter": {
+              "custom_action_param": {
+                "allow_pick": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_PickupFilter": {
+              "custom_action_param": {
+                "allow_pick": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistPickupAllowHarvest": {
+      "type": "switch",
+      "label": "$option.AssistPickupAllowHarvest.label",
+      "description": "$option.AssistPickupAllowHarvest.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_PickupFilter": {
+              "custom_action_param": {
+                "allow_harvest": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_PickupFilter": {
+              "custom_action_param": {
+                "allow_harvest": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistPickupAllowSnowball": {
+      "type": "switch",
+      "label": "$option.AssistPickupAllowSnowball.label",
+      "description": "$option.AssistPickupAllowSnowball.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_PickupFilter": {
+              "custom_action_param": {
+                "allow_snowball": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_PickupFilter": {
+              "custom_action_param": {
+                "allow_snowball": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistPickupAllowOpen": {
+      "type": "switch",
+      "label": "$option.AssistPickupAllowOpen.label",
+      "description": "$option.AssistPickupAllowOpen.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_PickupFilter": {
+              "custom_action_param": {
+                "allow_open": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_PickupFilter": {
+              "custom_action_param": {
+                "allow_open": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistPickupBlacklist": {
+      "type": "input",
+      "label": "$option.AssistPickupBlacklist.label",
+      "description": "$option.AssistPickupBlacklist.description",
+      "inputs": [
+        {
+          "name": "keywords",
+          "label": "$option.AssistPickupBlacklist.input.keywords.label",
+          "default": ""
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_Assist_PickupFilter": {
+          "custom_action_param": {
+            "blacklist": "{keywords}"
+          }
+        }
+      }
+    },
+    "AssistPickupWhitelist": {
+      "type": "input",
+      "label": "$option.AssistPickupWhitelist.label",
+      "description": "$option.AssistPickupWhitelist.description",
+      "inputs": [
+        {
+          "name": "keywords",
+          "label": "$option.AssistPickupWhitelist.input.keywords.label",
+          "default": ""
+        }
+      ],
+      "pipeline_override": {
+        "MaaPetit_Assist_PickupFilter": {
+          "custom_action_param": {
+            "whitelist": "{keywords}"
+          }
+        }
+      }
+    },
+    "AssistDialogue": {
+      "type": "switch",
+      "label": "$option.AssistDialogue.label",
+      "description": "$option.AssistDialogue.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_Dialogue": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_Dialogue": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistPickup": {
+      "type": "switch",
+      "label": "$option.AssistPickup.label",
+      "description": "$option.AssistPickup.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_Pickup": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_Pickup": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistFishing": {
+      "type": "switch",
+      "label": "$option.AssistFishing.label",
+      "description": "$option.AssistFishing.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_Fishing": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_Fishing": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistAutoEat": {
+      "type": "switch",
+      "label": "$option.AssistAutoEat.label",
+      "description": "$option.AssistAutoEat.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_AutoEat": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_AutoEat": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistAutoJump": {
+      "type": "switch",
+      "label": "$option.AssistAutoJump.label",
+      "description": "$option.AssistAutoJump.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_AutoJump": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_AutoJump": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistAutoSprint": {
+      "type": "switch",
+      "label": "$option.AssistAutoSprint.label",
+      "description": "$option.AssistAutoSprint.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_AutoSprint": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_AutoSprint": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistAutoCatch": {
+      "type": "switch",
+      "label": "$option.AssistAutoCatch.label",
+      "description": "$option.AssistAutoCatch.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_AutoCatch": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_AutoCatch": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistAutoBug": {
+      "type": "switch",
+      "label": "$option.AssistAutoBug.label",
+      "description": "$option.AssistAutoBug.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_AutoBug": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_AutoBug": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistHarvestStats": {
+      "type": "switch",
+      "label": "$option.AssistHarvestStats.label",
+      "description": "$option.AssistHarvestStats.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_HarvestStats": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_HarvestStats": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistRhythm": {
+      "type": "switch",
+      "label": "$option.AssistRhythm.label",
+      "description": "$option.AssistRhythm.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_Rhythm": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_Rhythm": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistRhythmAudio": {
+      "type": "switch",
+      "label": "$option.AssistRhythmAudio.label",
+      "description": "$option.AssistRhythmAudio.description",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on_recommended",
+          "pipeline_override": {
+            "MaaPetit_Assist_Rhythm_Audio": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_Rhythm_Audio": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistCooking": {
+      "type": "switch",
+      "label": "$option.AssistCooking.label",
+      "description": "$option.AssistCooking.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_Cooking": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_Cooking": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistCrafting": {
+      "type": "switch",
+      "label": "$option.AssistCrafting.label",
+      "description": "$option.AssistCrafting.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_Crafting": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_Crafting": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistFertilizerReminder": {
+      "type": "switch",
+      "label": "$option.AssistFertilizerReminder.label",
+      "description": "$option.AssistFertilizerReminder.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_FertilizerReminder": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_FertilizerReminder": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistFootprints": {
+      "type": "switch",
+      "label": "$option.AssistFootprints.label",
+      "description": "$option.AssistFootprints.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_Footprints": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_Footprints": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AssistEncyclopedia": {
+      "type": "switch",
+      "label": "$option.AssistEncyclopedia.label",
+      "description": "$option.AssistEncyclopedia.description",
+      "default_case": "No",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "$option.common.on",
+          "pipeline_override": {
+            "MaaPetit_Assist_Encyclopedia": {
+              "custom_action_param": {
+                "value": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "$option.common.off",
+          "pipeline_override": {
+            "MaaPetit_Assist_Encyclopedia": {
+              "custom_action_param": {
+                "value": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

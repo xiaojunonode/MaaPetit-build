@@ -1,0 +1,128 @@
+{
+  "preset": [
+    {
+      "name": "DailyClaims",
+      "label": "$preset.DailyClaims.label",
+      "description": "$preset.DailyClaims.description",
+      "icon": "Gift",
+      "task": [
+        {
+          "name": "claim_mail",
+          "enabled": true
+        },
+        {
+          "name": "claim_events",
+          "enabled": true
+        },
+        {
+          "name": "claim_footprints",
+          "enabled": true
+        },
+        {
+          "name": "claim_encyclopedia",
+          "enabled": true
+        },
+        {
+          "name": "close_game",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "CoastalFishing",
+      "label": "$preset.CoastalFishing.label",
+      "description": "$preset.CoastalFishing.description",
+      "icon": "Compass",
+      "task": [
+        {
+          "name": "fishing_coastal",
+          "enabled": true
+        },
+        {
+          "name": "close_game",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "Beachcombing",
+      "label": "$preset.Beachcombing.label",
+      "description": "$preset.Beachcombing.description",
+      "icon": "Shell",
+      "task": [
+        {
+          "name": "beachcombing",
+          "enabled": true
+        },
+        {
+          "name": "close_game",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "AutoCook",
+      "label": "$preset.AutoCook.label",
+      "description": "$preset.AutoCook.description",
+      "icon": "ChefHat",
+      "task": [
+        {
+          "name": "auto_cook",
+          "enabled": true
+        },
+        {
+          "name": "close_game",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "TreeChopping",
+      "label": "$preset.TreeChopping.label",
+      "description": "$preset.TreeChopping.description",
+      "icon": "TreePine",
+      "task": [
+        {
+          "name": "tree_chopping",
+          "enabled": true
+        },
+        {
+          "name": "close_game",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "BazaarBridgeFishing",
+      "label": "$preset.BazaarBridgeFishing.label",
+      "description": "$preset.BazaarBridgeFishing.description",
+      "icon": "Compass",
+      "task": [
+        {
+          "name": "fishing_bazaar_bridge",
+          "enabled": true
+        },
+        {
+          "name": "close_game",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "InlandLakeFishing",
+      "label": "$preset.InlandLakeFishing.label",
+      "description": "$preset.InlandLakeFishing.description",
+      "icon": "Compass",
+      "task": [
+        {
+          "name": "fishing_inland_lake",
+          "enabled": true
+        },
+        {
+          "name": "close_game",
+          "enabled": false
+        }
+      ]
+    }
+  ]
+}

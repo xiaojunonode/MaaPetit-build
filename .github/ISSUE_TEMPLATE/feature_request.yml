@@ -1,0 +1,23 @@
+name: "功能建议 / Feature Request"
+description: "提出新功能或体验改进建议 / Suggest a feature or improvement"
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        MaaPetit 仅基于纯视觉识别与外部模拟键鼠实现，不涉及内存/封包修改或自动付费/抽卡操作。
+        提交功能建议前，请先查阅 [功能永久不予实现声明](https://github.com/architect9331/MaaPetit/blob/main/docs/zh-cn/develop/non-goals.md) / [Permanent Non-Goals Statement](https://github.com/architect9331/MaaPetit/blob/main/docs/en-us/develop/non-goals.md)。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "使用场景与痛点 / Problem & Use Case"
+      description: "你希望解决什么问题或重复操作？"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "期望方案或补充说明（可选）/ Proposed Solution (Optional)"
+      description: "如有具体交互想法、配置项或脱敏截图可附在此处（请遮挡右下角 UID）"

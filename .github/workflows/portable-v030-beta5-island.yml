@@ -1,0 +1,82 @@
+name: MaaPetit installer 0.3.0-beta.5.1 (macOS island)
+
+on:
+  push:
+    branches: [portable/v030-beta5-island]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    env:
+      CARGO_INCREMENTAL: '0'
+      PYTHONUTF8: '1'
+      VERSION: 0.3.0-beta.5.1
+      CLIENT_VERSION: 2.7.1-maapetit.36.1
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Set package and desktop revision
+        shell: pwsh
+        run: |
+          @'
+          import os, sys
+          sys.path.insert(0, 'scripts')
+          from publish_release import ROOT, replace_once, sync_cargo_workspace_version
+          target = os.environ['VERSION']
+          client = os.environ['CLIENT_VERSION']
+          replace_once(ROOT / 'interface.json', '  "version": "0.3.0-beta.5",\n', f'  "version": "{target}",\n')
+          replace_once(ROOT / 'client/package.json', '  "version": "2.7.1-maapetit.36",\n', f'  "version": "{client}",\n')
+          sync_cargo_workspace_version(client)
+          '@ | uv run --no-project python -
+          if ($LASTEXITCODE) { throw 'Version sync failed' }
+          git diff --stat
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: client/package.json
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+      - name: Install pinned Rust toolchain
+        run: rustup show
+      - name: Build Windows x64 release (setup + portable)
+        shell: pwsh
+        env:
+          MAAPETIT_REQUIRE_INTEGRITY_SIGNATURE: '0'
+        run: |
+          $compiler = uv run --no-project python -c "import sys; sys.path.insert(0, 'scripts'); import release; print(release.find_makensis() or '')"
+          if (-not $compiler) { throw 'NSIS 3 makensis.exe is required for the installer package' }
+          & $compiler /VERSION
+          if ($LASTEXITCODE -ne 0) { throw 'NSIS compiler verification failed' }
+          ./scripts/build.ps1 -Action Package -InstallerMode Required
+      - name: Verify and record packages
+        shell: pwsh
+        run: |
+          $sum = "artifacts/MaaPetit-v$env:VERSION-SHA256SUMS.txt"
+          foreach ($name in @(
+            "MaaPetit-v$env:VERSION-win-x86_64-setup.exe",
+            "MaaPetit-v$env:VERSION-win-x86_64.zip"
+          )) {
+            $sha = (Get-FileHash "artifacts/$name" -Algorithm SHA256).Hash.ToLowerInvariant()
+            $line = "$sha  $name"
+            if ((Get-Content $sum) -cnotcontains $line) { throw "Digest mismatch for $name" }
+            Write-Output $line
+            $line | Set-Content "artifacts/$name.sha256" -Encoding utf8NoBOM
+          }
+          "Based on official v0.3.0-beta.5 (403bcd8) with macOS Liquid Glass dark island header" >> $env:GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v6
+        with:
+          name: MaaPetit-0.3.0-beta.5.1-windows-x64
+          path: |
+            artifacts/*-win-x86_64-setup.exe*
+            artifacts/*-win-x86_64.zip*
+            artifacts/*SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

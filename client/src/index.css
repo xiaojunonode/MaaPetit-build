@@ -1,0 +1,1104 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Keep desktop breakpoints off the document-wide media query invalidation path.
+   Tailwind also detects unused .container utilities in ordinary JS identifiers. */
+@source not inline("container !container");
+@custom-variant lg (@container mp-viewport (min-width: 1024px));
+@custom-variant xl (@container mp-viewport (min-width: 1280px));
+@custom-variant max-lg (@container mp-viewport (width < 1024px));
+
+/* 独立透明悬浮窗（?window=fishing-overlay）强制背景透明、无滚动条 */
+html.maapetit-overlay-window,
+body.maapetit-overlay-window,
+body.maapetit-overlay-window #root {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* A rare home discovery always uses gold, whichever theme is active. */
+.meteor-status--found,
+.meteor-dialog--found,
+[data-sonner-toast].meteor-discovery-toast {
+  --meteor-gold: #a76820;
+  --meteor-title: #87451e;
+  --meteor-border: #e9bf76;
+  --meteor-wash: #fff3d7;
+  --meteor-rose: #fbf3e2;
+}
+
+.dark .meteor-status--found,
+.dark .meteor-dialog--found,
+.dark [data-sonner-toast].meteor-discovery-toast {
+  --meteor-gold: #f5cf83;
+  --meteor-title: #ffe2ac;
+  --meteor-border: #99764b;
+  --meteor-wash: #3d3029;
+  --meteor-rose: #352d24;
+}
+
+.meteor-status--found {
+  overflow: hidden;
+  color: var(--meteor-title);
+  border: 1px solid var(--meteor-border);
+  background: linear-gradient(115deg, var(--meteor-wash), var(--meteor-rose) 65%, var(--meteor-wash));
+  box-shadow: 0 0 0 2px #edbc6510, 0 2px 10px #dca54e20;
+}
+
+.meteor-status--found::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: -50% auto -50% -50%;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, #ffffff80, transparent);
+  transform: skewX(-20deg) translateX(-100%);
+  animation: meteor-sheen 3s ease-in-out 3;
+}
+
+.meteor-status--found:hover {
+  box-shadow: 0 0 0 2px #edbc6520, 0 3px 14px #dca54e30;
+}
+
+.meteor-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 100px;
+  color: var(--color-accent-secondary);
+}
+
+.meteor-emblem-orbit {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.meteor-emblem-comet { width: 43px; height: 43px; }
+.meteor-emblem--discovered { color: var(--meteor-gold); }
+.meteor-emblem--discovered .meteor-emblem-orbit {
+  border-color: var(--meteor-border);
+  background: radial-gradient(circle at 35% 30%, #fff9e9, var(--meteor-wash) 75%);
+  box-shadow: 0 0 0 7px #eec87712, 0 0 0 15px #eec87709, 0 8px 24px #c78b4330;
+}
+.dark .meteor-emblem--discovered .meteor-emblem-orbit {
+  background: radial-gradient(circle at 35% 30%, #725037, var(--meteor-wash) 75%);
+}
+.meteor-emblem--discovered .meteor-emblem-comet {
+  z-index: 1;
+  filter: drop-shadow(0 2px 3px #b8752528);
+}
+.meteor-emblem-star { position: absolute; fill: currentColor; stroke-width: 1; }
+.meteor-emblem-star--one { width: 15px; height: 15px; left: 4px; top: 15px; transform: rotate(-15deg); }
+.meteor-emblem-star--two { width: 9px; height: 9px; right: 3px; bottom: 14px; transform: rotate(15deg); }
+.meteor-emblem-sparkles { position: absolute; width: 20px; height: 20px; top: 0; right: 5px; }
+.meteor-emblem--discovered .meteor-emblem-star,
+.meteor-emblem--discovered .meteor-emblem-sparkles { animation: meteor-twinkle 2.4s ease-in-out 3; }
+.meteor-emblem-star--two { animation-delay: .5s; }
+.meteor-dialog--found { border-color: var(--meteor-border); }
+.meteor-dialog--found .meteor-dialog-hero {
+  background: radial-gradient(ellipse at 50% 5%, var(--meteor-wash), transparent 72%);
+}
+.meteor-dialog--found h2 { color: var(--meteor-title); }
+.meteor-rarity { color: var(--meteor-gold); background: var(--meteor-wash); border: 1px solid var(--meteor-border); }
+[data-sonner-toast].meteor-discovery-toast {
+  color: var(--meteor-title) !important;
+  border-color: var(--meteor-border) !important;
+  background: linear-gradient(110deg, var(--meteor-wash), var(--meteor-rose)) !important;
+  box-shadow: 0 5px 24px #c78b4324;
+}
+[data-sonner-toast].meteor-discovery-toast [data-description] { color: var(--meteor-title); }
+
+@keyframes meteor-sheen {
+  0%, 30% { transform: skewX(-20deg) translateX(-100%); }
+  65%, 100% { transform: skewX(-20deg) translateX(650%); }
+}
+@keyframes meteor-twinkle {
+  0%, 100% { opacity: .65; }
+  50% { opacity: 1; filter: drop-shadow(0 0 3px #efbb58); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meteor-status--found::after,
+  .meteor-emblem--discovered .meteor-emblem-star,
+  .meteor-emblem--discovered .meteor-emblem-sparkles { animation: none; }
+}
+
+/* Decorative coastal radiant-catch Easter egg. It never intercepts input. */
+.radiant-catch-aurora-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 16% 35%, #ff70d83d, transparent 38%),
+    radial-gradient(circle at 78% 22%, #ffe17642, transparent 42%),
+    radial-gradient(circle at 55% 82%, #5be7d43d, transparent 46%),
+    conic-gradient(
+      from 120deg at 50% 50%,
+      #ff70d833,
+      #ffe17638,
+      #5be7d433,
+      #8a7dff3d,
+      #ff70d833
+    );
+  animation: radiant-catch-aurora-pulse 1440ms ease-in-out 5 both;
+}
+
+.radiant-catch-aurora-layer::before,
+.radiant-catch-aurora-layer::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  filter: blur(80px) saturate(1.35);
+}
+
+.radiant-catch-aurora-layer::before {
+  background: linear-gradient(105deg, transparent 18%, #7cf5eb42 42%, #ff8bd53d 60%, transparent 82%);
+  animation: radiant-catch-aurora-drift 1.4s ease-in-out infinite alternate;
+}
+
+.radiant-catch-aurora-layer::after {
+  background: linear-gradient(75deg, transparent 20%, #b38cff3d 45%, #ffe17638 66%, transparent 84%);
+  animation: radiant-catch-aurora-drift 1.1s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes radiant-catch-aurora-pulse {
+  0%, 100% { opacity: 0; }
+  42% { opacity: 0.28; }
+}
+
+@keyframes radiant-catch-aurora-drift {
+  from { transform: translate3d(-5%, -2%, 0) rotate(-3deg) scale(1.02); }
+  to { transform: translate3d(5%, 2%, 0) rotate(3deg) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radiant-catch-aurora-layer {
+    animation: radiant-catch-aurora-static 1.5s ease-out 1 both;
+  }
+
+  .radiant-catch-aurora-layer::before,
+  .radiant-catch-aurora-layer::after {
+    animation: none;
+  }
+}
+
+@keyframes radiant-catch-aurora-static {
+  0% { opacity: 0; }
+  35% { opacity: 0.2; }
+  100% { opacity: 0; }
+}
+
+/* Shared typography and shape scales for utilities and component CSS. */
+@theme static {
+  --text-micro: 0.625rem;
+  --text-micro--line-height: 0.875rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-body: 0.8125rem;
+  --text-body--line-height: 1.125rem;
+  --text-reading: 0.875rem;
+  --text-reading--line-height: 1.25rem;
+  --text-heading: 1rem;
+  --text-heading--line-height: 1.375rem;
+  --text-title: 1.125rem;
+  --text-title--line-height: 1.5rem;
+  --text-display: 1.5rem;
+  --text-display--line-height: 1.875rem;
+  --text-clock: 2rem;
+  --text-clock--line-height: 2.5rem;
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-panel: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    'Segoe UI',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Roboto',
+    'Oxygen',
+    'Ubuntu',
+    sans-serif;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Custom theme utilities */
+/* Tailwind resolves text-* here before the shared fill/border palette. */
+@theme inline {
+  --text-color-choice: var(--mp-choice-text);
+  --text-color-accent: var(--color-accent-text);
+  --text-color-accent-hover: var(--color-accent-hover-text);
+  --text-color-success: var(--color-success-text);
+  --text-color-warning: var(--color-warning-text);
+  --text-color-error: var(--color-error-text);
+  --text-color-on-accent-hover: var(--color-on-accent-hover);
+  --text-color-on-success: var(--color-on-success);
+  --text-color-on-warning: var(--color-on-warning);
+  --text-color-on-error: var(--color-on-error);
+}
+
+@theme {
+  --color-bg-primary: var(--color-bg-primary);
+  --color-bg-secondary: var(--color-bg-secondary);
+  --color-bg-tertiary: var(--color-bg-tertiary);
+  --color-bg-hover: var(--color-bg-hover);
+  --color-bg-active: var(--color-bg-active);
+  --color-switch-off: var(--color-switch-off);
+  --color-bg-canvas: var(--color-bg-canvas);
+  --color-bg-panel: var(--color-bg-panel);
+  --color-bg-chrome: var(--color-bg-chrome);
+  --color-bg-elevated: var(--color-bg-elevated);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-tertiary: var(--color-text-tertiary);
+  --color-text-muted: var(--color-text-muted);
+
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-border-chrome: var(--color-border-chrome);
+
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-light: var(--color-accent-light);
+  --color-on-accent: var(--color-on-accent);
+  --color-accent-secondary: var(--color-accent-secondary);
+  --color-cta-bg: var(--color-cta-bg);
+  --color-cta-hover: var(--color-cta-hover);
+  --color-cta-text: var(--color-cta-text);
+
+  --color-success: var(--color-success);
+  --color-info: var(--color-info);
+  --color-warning: var(--color-warning);
+  --color-error: var(--color-error);
+  --color-gold: var(--color-gold);
+  --color-purple: var(--color-purple);
+  --color-radiant: var(--color-radiant);
+}
+
+/* Transition utilities */
+.transition-theme {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Dragging states */
+.dragging {
+  opacity: 0.5;
+}
+
+.drag-over {
+  border-color: var(--color-accent) !important;
+}
+
+/* Context Menu Animation */
+@keyframes contextMenuIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-in {
+  animation-name: contextMenuIn;
+  animation-duration: 100ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+/* Hide native number input spinners (we style the input ourselves) */
+.no-spinner::-webkit-outer-spin-button,
+.no-spinner::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.no-spinner[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.fade-in {
+  --tw-enter-opacity: initial;
+}
+
+.zoom-in-95 {
+  --tw-enter-scale: 0.95;
+}
+
+/* Bell shake animation */
+@keyframes bellShake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30%,
+  50% {
+    transform: rotate(15deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-15deg);
+  }
+  60% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-bell-shake {
+  animation: bellShake 1.5s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+/* These markers are visible for the entire run. A steady outline avoids continuous WebKitGTK repaints. */
+.task-running-indicator {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+.task-item-running {
+  border-color: var(--color-accent);
+}
+
+/* Fade in animation for tooltips and bubbles */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    /* Horizontal centering is provided by Tailwind's -translate-x-1/2.
+       Keep the animation vertical so the two transforms do not stack. */
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+/* Fade in animation for tooltips that pop up (above the element) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% + 4px));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.15s ease-out forwards;
+}
+
+/* New task badge breathing animation (background color) */
+@keyframes badgeBreathing {
+  0%,
+  100% {
+    background-color: var(--color-accent);
+    transform: scale(1);
+  }
+  50% {
+    background-color: color-mix(in srgb, var(--color-accent) 65%, white);
+    transform: scale(1.02);
+  }
+}
+
+.animate-pulse-glow-accent {
+  animation: badgeBreathing 2s ease-in-out infinite;
+}
+
+/* Task item slide in animation (from bottom) */
+@keyframes taskSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-task-slide-in {
+  animation: taskSlideIn 0.15s ease-out forwards;
+}
+
+/* Page transition animations */
+
+/* 从右侧滑入（设置页面进入） */
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 滑出到右侧（设置页面退出） */
+@keyframes slideOutToRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+/* 从顶部滑入（中控台进入） */
+@keyframes slideInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 滑出到顶部（中控台退出） */
+@keyframes slideOutToTop {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+.page-slide-right-enter {
+  animation: slideInFromRight 150ms ease-out forwards;
+}
+
+.page-slide-right-exit {
+  animation: slideOutToRight 120ms ease-in forwards;
+}
+
+.page-slide-top-enter {
+  animation: slideInFromTop 150ms ease-out forwards;
+}
+
+.page-slide-top-exit {
+  animation: slideOutToTop 120ms ease-in forwards;
+}
+
+/* Tab animations */
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: scaleX(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes tabFadeOut {
+  from {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  to {
+    opacity: 0;
+    transform: scaleX(0.8);
+  }
+}
+
+.tab-fade-in {
+  animation: tabFadeIn 150ms ease-out forwards;
+  transform-origin: left center;
+}
+
+.tab-fade-out {
+  animation: tabFadeOut 120ms ease-in forwards;
+  transform-origin: left center;
+}
+
+/* Focus content styling in logs panel */
+.focus-content {
+  /* 继承日志面板的字体，但允许 Markdown 内容正常显示 */
+  font-family: inherit;
+}
+
+.focus-content p {
+  margin: 0;
+  display: inline;
+}
+
+.focus-content p + p {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.focus-content a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.focus-content a:hover {
+  text-decoration: underline;
+}
+
+.focus-content code {
+  background-color: var(--color-bg-tertiary);
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
+}
+
+.focus-content pre {
+  background-color: var(--color-bg-tertiary);
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  margin: 0.25rem 0;
+  overflow-x: auto;
+  font-size: 0.9em;
+}
+
+.focus-content strong {
+  font-weight: 600;
+}
+
+.focus-content em {
+  font-style: italic;
+}
+
+.focus-content ul,
+.focus-content ol {
+  margin: 0.25rem 0;
+  padding-left: 1.5rem;
+}
+
+.focus-content li {
+  margin: 0.125rem 0;
+}
+
+.focus-content img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 0.375rem;
+  margin: 0.25rem 0;
+}
+
+.focus-content blockquote {
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  margin: 0.25rem 0;
+  color: var(--color-text-secondary);
+}
+
+.focus-content h1,
+.focus-content h2,
+.focus-content h3,
+.focus-content h4,
+.focus-content h5,
+.focus-content h6 {
+  margin: 0.5rem 0 0.25rem 0;
+  font-weight: 600;
+}
+
+/* driver.js 引导样式覆盖 - 对齐新版 Cool Light / Classic Dark 浮层卡片体系 */
+.mxu-onboarding-popover.driver-popover {
+  background-color: var(--color-bg-elevated, var(--color-bg-secondary));
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 14px;
+  box-shadow: var(--mp-shadow-popover);
+  padding: 16px 18px 14px;
+  min-width: 280px;
+  max-width: 348px;
+  font-family: inherit;
+}
+
+.mxu-onboarding-popover .driver-popover-title {
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--text-heading);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.mxu-onboarding-popover .driver-popover-description {
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: var(--text-reading);
+  line-height: 1.6;
+  margin-top: 6px;
+}
+
+.mxu-onboarding-popover .driver-popover-close-btn {
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.mxu-onboarding-popover .driver-popover-close-btn:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-hover);
+}
+
+.mxu-onboarding-popover .driver-popover-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mxu-onboarding-popover .driver-popover-progress-text {
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: var(--text-body);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.mxu-onboarding-popover .driver-popover-navigation-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mxu-onboarding-popover .driver-popover-navigation-btns button {
+  font-family: inherit;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1;
+  text-shadow: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 120ms ease, background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.mxu-onboarding-popover .driver-popover-navigation-btns .driver-popover-prev-btn {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg-elevated, var(--color-bg-secondary));
+  color: var(--color-text-primary);
+  box-shadow: var(--mp-shadow-ctrl);
+}
+
+.mxu-onboarding-popover .driver-popover-navigation-btns .driver-popover-prev-btn:hover {
+  filter: brightness(0.98);
+}
+
+.mxu-onboarding-popover .driver-popover-navigation-btns .driver-popover-next-btn {
+  border: none;
+  background: var(--color-cta-bg, var(--color-accent));
+  color: var(--color-cta-text, var(--color-on-accent));
+  box-shadow: none;
+}
+
+.mxu-onboarding-popover .driver-popover-navigation-btns .driver-popover-next-btn:hover {
+  background: var(--color-cta-hover, var(--color-accent-hover));
+  filter: none;
+}
+
+.mxu-onboarding-popover .driver-popover-arrow-side-left {
+  border-left-color: var(--color-bg-elevated, var(--color-bg-secondary));
+}
+
+.mxu-onboarding-popover .driver-popover-arrow-side-right {
+  border-right-color: var(--color-bg-elevated, var(--color-bg-secondary));
+}
+
+.mxu-onboarding-popover .driver-popover-arrow-side-top {
+  border-top-color: var(--color-bg-elevated, var(--color-bg-secondary));
+}
+
+.mxu-onboarding-popover .driver-popover-arrow-side-bottom {
+  border-bottom-color: var(--color-bg-elevated, var(--color-bg-secondary));
+}
+
+/* className 不能包含 "driver-popover"，否则会被 driver.js 的事件嗅探吞掉点击 */
+.mxu-onboarding-popover .mxu-onboarding-skip {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  box-shadow: none;
+  padding: 0 8px;
+}
+
+.mxu-onboarding-popover .mxu-onboarding-skip:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+/* 背景图片模式下让UI元素背景半透明 */
+.has-background-image {
+  --mp-log-bg: transparent;
+  --mp-dimmed-task-opacity: 0.94;
+  --color-text-muted: color-mix(in srgb, var(--color-text-primary) 85%, var(--color-bg-canvas));
+  --color-text-secondary: color-mix(in srgb, var(--color-text-primary) 93%, var(--color-bg-canvas));
+  --mxu-bg-primary: color-mix(in srgb, var(--color-bg-primary) 45%, transparent);
+  --mxu-bg-secondary: color-mix(in srgb, var(--color-bg-secondary) 40%, transparent);
+  --mxu-bg-tertiary: color-mix(in srgb, var(--color-bg-tertiary) 40%, transparent);
+  --mxu-bg-panel: color-mix(in srgb, var(--color-bg-panel) 48%, transparent);
+  --mxu-bg-chrome: color-mix(in srgb, var(--color-bg-chrome) 56%, transparent);
+  --mxu-bg-elevated: color-mix(in srgb, var(--color-bg-elevated) 72%, transparent);
+}
+
+/* 悬浮层（下拉、弹出面板、抽屉、模态框）：比页面面板更实并叠加毛玻璃，
+   避免壁纸透过来干扰读字。 */
+.has-background-image .mxu-overlay-surface {
+  --mxu-bg-primary: color-mix(in srgb, var(--color-bg-primary) 55%, transparent);
+  --mxu-bg-secondary: color-mix(in srgb, var(--color-bg-secondary) 50%, transparent);
+  --mxu-bg-tertiary: color-mix(in srgb, var(--color-bg-tertiary) 50%, transparent);
+  --mxu-bg-panel: color-mix(in srgb, var(--color-bg-panel) 72%, transparent);
+  --mxu-bg-elevated: color-mix(in srgb, var(--color-bg-elevated) 78%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+/* Capture the theme hover before the transparent workspace overrides it. */
+:root {
+  --mp-surface-hover: var(--color-bg-hover);
+}
+.has-background-image {
+  --mp-wallpaper-selection: var(--color-bg-active);
+  --mp-choice-text: var(--color-text-primary);
+}
+html:not(.dark) .has-background-image:has([data-lift-selection]) {
+  --mp-wallpaper-selection: color-mix(in srgb, var(--color-bg-secondary) 38%, transparent);
+}
+.has-background-image :is(.mp-nav-shell, .mp-window-controls) {
+  --mp-selected-bg: var(--mp-wallpaper-selection);
+  --color-bg-hover: color-mix(in srgb, var(--mp-wallpaper-selection) 50%, transparent);
+}
+
+/* Surfaces with their own fill should not inherit the wallpaper's brightness. */
+.has-background-image :is(
+  .mp-card, .mp-surface, .mp-card-panel, .mp-starsea-aurora, .mp-dialog-panel, .mxu-overlay-surface,
+  .mp-segmented:not(.mp-page-header *), .mp-rail:not(.mp-page-header *),
+  .bg-bg-elevated, .bg-bg-panel, .bg-bg-primary, .bg-bg-secondary, .bg-bg-tertiary,
+  [role="menu"], [role="listbox"], [role="dialog"]
+) {
+  --mp-selected-bg: var(--color-bg-active);
+  --color-bg-hover: var(--mp-surface-hover);
+}
+
+.has-background-image .mp-nav-row[aria-current="page"] {
+  color: var(--color-text-primary);
+}
+
+/* Keep wallpaper fills at utility priority so hover and focus variants can win. */
+@layer utilities {
+  :where(.has-background-image) .bg-bg-secondary {
+    background-color: var(--mxu-bg-secondary);
+  }
+  :where(.has-background-image) .bg-bg-tertiary {
+    background-color: var(--mxu-bg-tertiary);
+  }
+  :where(.has-background-image) .bg-bg-primary,
+  :where(.has-background-image) .bg-bg-canvas {
+    background-color: var(--mxu-bg-primary);
+  }
+  :where(.has-background-image) .bg-bg-panel {
+    background-color: var(--mxu-bg-panel);
+  }
+  :where(.has-background-image) .bg-bg-chrome {
+    background-color: var(--mxu-bg-chrome);
+  }
+  :where(.has-background-image) .bg-bg-elevated {
+    background-color: var(--mxu-bg-elevated);
+  }
+}
+
+/* Translucent status banners sit outside the tinted workspace. */
+.has-background-image .mp-shell-banners:not(:empty) {
+  background-color: var(--color-bg-canvas);
+}
+
+/* Tint the whole workspace once, including the rail, header and log. */
+.has-background-image .mp-nav-shell {
+  --mp-wallpaper-tint: 66%;
+  background: linear-gradient(to right,
+    color-mix(in srgb, var(--color-bg-canvas) calc(var(--mp-wallpaper-tint) + 9%), transparent),
+    color-mix(in srgb, var(--color-bg-canvas) var(--mp-wallpaper-tint), transparent) 55%);
+}
+html.dark .has-background-image .mp-nav-shell {
+  --mp-wallpaper-tint: 74%;
+}
+.has-background-image .mp-nav-shell > :is(main, .mp-nav-rail),
+.has-background-image .mp-page,
+.has-background-image .mp-page > footer.bg-bg-canvas,
+.has-background-image .mp-page-panes > .bg-bg-canvas {
+  background-color: transparent !important;
+}
+
+/* A quiet tint separates navigation without interrupting the picture. */
+.has-background-image .mp-nav-shell > .mp-nav-rail {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--color-bg-chrome) 42%, transparent),
+    color-mix(in srgb, var(--color-bg-chrome) 32%, transparent)
+  );
+  box-shadow: inset -1px 0 color-mix(in srgb, var(--color-text-primary) 6%, transparent);
+}
+html.minimap-transparent,
+html.minimap-transparent body,
+html.minimap-transparent #root {
+  background: transparent !important;
+  overflow: hidden;
+}
+
+/* 独立调试信息悬浮窗透明背景 */
+html.debug-overlay-page,
+html.debug-overlay-page body,
+html.debug-overlay-page #root {
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+/* Soft glacial winter sky with feathered snowdrifts and a lightweight CSS titlebar skin. */
+.winter-sky {
+  background:
+    radial-gradient(ellipse 88% 30% at 24% 0%, rgba(238, 249, 255, 0.36), transparent 68%),
+    radial-gradient(
+      ellipse 215% 96% at 88% 114%,
+      rgba(222, 239, 252, 0.84) 0%,
+      rgba(210, 232, 249, 0.54) 13%,
+      rgba(194, 223, 245, 0.18) 21%,
+      transparent 29%
+    ),
+    radial-gradient(
+      ellipse 205% 102% at 4% 112%,
+      rgba(210, 233, 249, 0.78) 0%,
+      rgba(194, 222, 244, 0.46) 14%,
+      rgba(176, 212, 239, 0.14) 23%,
+      transparent 32%
+    ),
+    linear-gradient(158deg, #74afd9 0%, #98c5e7 46%, #b4d6ef 78%, #c7e0f2 100%);
+}
+.dark .winter-sky {
+  background:
+    radial-gradient(ellipse 82% 28% at 26% 0%, rgba(110, 198, 242, 0.14), transparent 70%),
+    radial-gradient(
+      ellipse 215% 96% at 88% 114%,
+      rgba(36, 80, 114, 0.82) 0%,
+      rgba(28, 66, 98, 0.48) 14%,
+      rgba(20, 50, 78, 0.14) 23%,
+      transparent 31%
+    ),
+    radial-gradient(
+      ellipse 205% 102% at 4% 112%,
+      rgba(28, 68, 100, 0.78) 0%,
+      rgba(22, 56, 86, 0.44) 15%,
+      rgba(16, 44, 70, 0.12) 24%,
+      transparent 33%
+    ),
+    linear-gradient(152deg, #081a34 0%, #14395c 54%, #276282 100%);
+}
+.has-background-image[data-winter-sky] .mp-nav-shell {
+  --mp-wallpaper-tint: 44%;
+  --mp-selected-bg: rgba(255, 255, 255, 0.62);
+  --color-text-primary: #10253b;
+  --color-text-secondary: #1e3b58;
+  --color-text-muted: #355675;
+}
+html.dark .has-background-image[data-winter-sky] .mp-nav-shell {
+  --mp-wallpaper-tint: 38%;
+  --mp-selected-bg: rgba(114, 196, 248, 0.20);
+  --color-text-primary: #edf6ff;
+  --color-text-secondary: #cbe2f5;
+  --color-text-muted: #93b7d4;
+}
+[data-winter-sky] .mp-nav-shell > .mp-nav-rail {
+  background-image: linear-gradient(
+    180deg,
+    rgba(240, 249, 255, 0.88) 0px,
+    rgba(224, 241, 253, 0.84) calc(var(--mp-header-height, 56px) - 1px),
+    rgba(92, 158, 212, 0.24) calc(var(--mp-header-height, 56px) - 1px),
+    rgba(92, 158, 212, 0.24) var(--mp-header-height, 56px),
+    rgba(228, 243, 254, 0.52) var(--mp-header-height, 56px),
+    rgba(214, 235, 250, 0.48) 70%,
+    rgba(202, 227, 246, 0.62) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset -1px 0 rgba(92, 158, 212, 0.22);
+}
+.dark [data-winter-sky] .mp-nav-shell > .mp-nav-rail {
+  background-image: linear-gradient(
+    180deg,
+    rgba(18, 52, 86, 0.88) 0px,
+    rgba(13, 39, 68, 0.84) calc(var(--mp-header-height, 56px) - 1px),
+    rgba(114, 196, 248, 0.16) calc(var(--mp-header-height, 56px) - 1px),
+    rgba(114, 196, 248, 0.16) var(--mp-header-height, 56px),
+    rgba(11, 31, 56, 0.54) var(--mp-header-height, 56px),
+    rgba(14, 38, 66, 0.46) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(168, 224, 255, 0.20),
+    inset -1px 0 rgba(132, 204, 252, 0.14);
+}
+[data-winter-sky] .mp-selection-indicator-nav {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(24, 72, 118, 0.08);
+}
+.dark [data-winter-sky] .mp-selection-indicator-nav {
+  box-shadow: inset 0 1px 0 rgba(186, 232, 255, 0.18);
+}
+
+/* Tint the shared glass without disabling its blur or scroll state. */
+[data-winter-sky] .mp-page {
+  --mp-glass-color: rgb(224 241 253 / 72%);
+}
+.dark [data-winter-sky] .mp-page {
+  --mp-glass-color: rgb(13 39 68 / 68%);
+}
+.has-background-image[data-winter-sky] .mp-window-controls {
+  --color-text-secondary: #163756;
+  --color-bg-hover: rgba(255, 255, 255, 0.56);
+}
+html.dark .has-background-image[data-winter-sky] .mp-window-controls {
+  --color-text-secondary: #d6effe;
+  --color-bg-hover: rgba(142, 212, 255, 0.18);
+}
+
+/* Consume only spare rail height. Cancel the nav gap even if no room remains. */
+.winter-drift, .winter-friends { display: none; }
+[data-winter-sky] [data-collapsed="false"] .winter-drift {
+  display: block;
+  container-type: size;
+  flex: 1 0 0;
+  margin-top: -1rem;
+  width: calc(100cqw - 1.5rem);
+  pointer-events: none;
+}
+@container (min-height: 90px) and (min-width: 132px) {
+  .winter-friends {
+    position: absolute;
+    inset: auto 0 8px;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: 3px;
+    height: 72px;
+    background: radial-gradient(ellipse 46% 12% at 50% 88%, rgba(214, 235, 250, 0.52) 45%, transparent 100%);
+    opacity: .84;
+  }
+  .dark .winter-friends {
+    background: radial-gradient(ellipse 46% 12% at 50% 88%, rgba(124, 194, 236, 0.22) 45%, transparent 100%);
+  }
+}
+.winter-snowman {
+  --knit: #468ac1;
+  position: relative;
+  width: 42px;
+  height: 36px;
+  margin-bottom: 6px;
+  border-radius: 52% 52% 46% 46%;
+  background: radial-gradient(circle at 50% 40%, #557998 2px, transparent 2.5px),
+    radial-gradient(circle at 50% 64%, #557998 2px, transparent 2.5px),
+    radial-gradient(circle at 38% 30%, white 40%, #c4e5f6);
+  box-shadow: 0 2px 3px #27649538;
+}
+.winter-snowman + .winter-snowman {
+  --knit: #da8580;
+  transform: scale(-.76, .76);
+  transform-origin: bottom;
+}
+.winter-snowman::before, .winter-snowman::after, .winter-snowman > span {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.winter-snowman::before {
+  inset: -23px 5px auto;
+  height: 28px;
+  background: radial-gradient(circle at 45% 52%, #344e6b 1.5px, transparent 2px),
+    radial-gradient(circle at 76% 52%, #344e6b 1.5px, transparent 2px),
+    radial-gradient(ellipse 4px 2px at 64% 67%, #f6a159 90%, transparent),
+    radial-gradient(circle at 40% 35%, white 45%, #cce9fa);
+}
+.winter-snowman::after {
+  inset: -31px 6px auto;
+  height: 12px;
+  border-radius: 16px 16px 4px 4px;
+  background: radial-gradient(circle at 50% 3px, #fff5 1px, transparent 1.5px) 0 0 / 6px 6px, var(--knit);
+  border-bottom: 3px solid #ffffff80;
+  transform: rotate(-9deg);
+}
+.winter-snowman > span {
+  inset: 0 4px auto;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--knit);
+  transform: rotate(6deg);
+}

@@ -1,0 +1,189 @@
+{
+  "interface_version": 2,
+  "languages": {
+    "zh_cn": "resource/i18n/zh_cn.json",
+    "zh_tw": "resource/i18n/zh_tw.json",
+    "en_us": "resource/i18n/en_us.json",
+    "ja_jp": "resource/i18n/ja_jp.json",
+    "ko_kr": "resource/i18n/ko_kr.json",
+    "vi_vn": "resource/i18n/vi_vn.json"
+  },
+  "name": "MaaPetit",
+  "label": "MaaPetit",
+  "version": "0.3.0-beta.5",
+  "welcome": "$interface.welcome",
+  "description": "$interface.description",
+  "contact": "$interface.contact",
+  "license": "AGPL-3.0-only AND LGPL-3.0-only AND Apache-2.0 AND MIT",
+  "github": "https://github.com/architect9331/MaaPetit",
+  "mirrorchyan_rid": "MaaPetit",
+  "mirrorchyan_multiplatform": true,
+  "telemetry": {
+    "sentry": {
+      "dsn": "https://77ed90c565f543fe88d4239fc4db0bea@sentry.maanikki.cn/1",
+      "environment": "production",
+      "tracing": true,
+      "traces_sample_rate": 0.25,
+      "node_trace_sample_rate": 0.1,
+      "failure_attachments_sample_rate": 0.5,
+      "failure_upload_endpoint": "https://diagnostics.maanikki.cn/maapetit-diagnostics/upload",
+      "coastal_sample_endpoint": "https://diagnostics.maanikki.cn/maapetit-diagnostics/coastal-samples/upload"
+    }
+  },
+  "auto_update_ui": true,
+  "auto_update_maafw": true,
+  "icon": "resource/icon.png",
+  "agent_OS": [
+    "win",
+    "linux",
+    "mac"
+  ],
+  "controller": [
+    {
+      "name": "petit_windows",
+      "label": "$controller.petit_windows.label",
+      "description": "$controller.petit_windows.description",
+      "type": "Win32",
+      "display_short_side": 720,
+      "permission_required": true,
+      "win32": {
+        "class_regex": "^(UnityWndClass|UnrealWindow)$",
+        "window_regex": "^\\s*(Petit\\s*Planet|星布谷地)\\s*$",
+        "screencap": "FramePool",
+        "screencap_fallbacks": [
+          "DXGI_DesktopDup_Window",
+          "ScreenDC",
+          "PrintWindow"
+        ],
+        "mouse": "Seize",
+        "keyboard": "Seize"
+      }
+    },
+    {
+      "name": "petit_linux_gamescope",
+      "label": "$controller.petit_linux_gamescope.label",
+      "description": "$controller.petit_linux_gamescope.description",
+      "type": "Linux",
+      "display_short_side": 720,
+      "linux": {
+        "screencap": "PipeWire",
+        "pipewire_source": "Gamescope",
+        "input": "Libei",
+        "use_win32_vk_code": true
+      }
+    },
+    {
+      "name": "petit_linux_portal",
+      "label": "$controller.petit_linux_portal.label",
+      "description": "$controller.petit_linux_portal.description",
+      "type": "Linux",
+      "display_short_side": 720,
+      "linux": {
+        "screencap": "PipeWire",
+        "pipewire_source": "Portal",
+        "input": "UInput",
+        "use_win32_vk_code": true
+      }
+    },
+    {
+      "name": "petit_macos",
+      "label": "$controller.petit_macos.label",
+      "description": "$controller.petit_macos.description",
+      "type": "MacOS",
+      "display_short_side": 720,
+      "attach_resource_path": [
+        "./resource/platforms/macos"
+      ],
+      "macos": {
+        "title_regex": "^\\s*(Petit\\s*Planet|星布谷地)\\s*$",
+        "screencap": "ScreenCaptureKit",
+        "input": "GlobalEvent"
+      }
+    }
+  ],
+  "resource": [
+    {
+      "name": "default",
+      "label": "$resource.default.label",
+      "description": "$resource.default.description",
+      "path": [
+        "./resource"
+      ],
+      "controller": [
+        "petit_windows",
+        "petit_linux_gamescope",
+        "petit_linux_portal",
+        "petit_macos"
+      ]
+    }
+  ],
+  "agent": {
+    "child_exec": "./python/python.exe",
+    "child_args": [
+      "-u",
+      "-m",
+      "maapetit.agent"
+    ]
+  },
+  "group": [
+    {
+      "name": "routine",
+      "label": "$group.routine.label",
+      "description": "$group.routine.description",
+      "icon": "Gift"
+    },
+    {
+      "name": "game_control",
+      "label": "$group.game_control.label",
+      "description": "$group.game_control.description",
+      "icon": "Power"
+    },
+    {
+      "name": "periodic",
+      "label": "$group.periodic.label",
+      "description": "$group.periodic.description",
+      "icon": "Compass"
+    },
+    {
+      "name": "experimental",
+      "label": "$group.experimental.label",
+      "icon": "FlaskConical"
+    },
+    {
+      "name": "daily",
+      "label": "$group.daily.label",
+      "description": "$group.daily.description",
+      "icon": "Calendar"
+    },
+    {
+      "name": "developer",
+      "label": "$group.developer.label",
+      "description": "$group.developer.description",
+      "icon": "Wrench"
+    }
+  ],
+  "import": [
+    "options/GameKeys.json",
+    "options/Runtime.json",
+    "options/Gathering.json",
+    "options/MacOSHost.json",
+    "tasks/StartGame.json",
+    "tasks/Routine.json",
+    "tasks/Fishing.json",
+    "tasks/PondRoute.json",
+    "tasks/Beachcombing.json",
+    "tasks/GlenSell.json",
+    "tasks/ShopItemScan.json",
+    "tasks/Cooking.json",
+    "tasks/TreeChopping.json",
+    "tasks/CloseGame.json",
+    "tasks/Daily.json",
+    "tasks/Exploration.json",
+    "tasks/Gathering.json",
+    "tasks/Navigation.json",
+    "tasks/Presets.json",
+    "tasks/AutoRecovery.json",
+    "tasks/CustomMovement.json"
+  ],
+  "task": []
+}

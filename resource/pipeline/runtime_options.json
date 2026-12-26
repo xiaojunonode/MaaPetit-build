@@ -1,0 +1,53 @@
+{
+  "MaaPetit_FocusLost": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "maapetit.feature_settings",
+    "custom_action_param": {
+      "mode": "pause"
+    }
+  },
+  "MaaPetit_DisplayProfile": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "maapetit.feature_settings",
+    "custom_action_param": {
+      "profile": "Windowed16x9"
+    }
+  },
+  "MaaPetit_MouseMotion": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "maapetit.feature_settings",
+    "custom_action_param": {
+      "speed": "instant"
+    }
+  },
+  "MaaPetit_DirectMLAcceleration": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "maapetit.feature_settings",
+    "custom_action_param": {
+      "enabled": false,
+      "device": "auto"
+    }
+  },
+  "MaaPetit_NetworkReconnect": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "maapetit.feature_settings",
+    "custom_action_param": {
+      "enabled": true,
+      "max_retries": 3,
+      "max_wait_seconds": 90
+    }
+  },
+  "MaaPetit_PlayerPositionCalibration": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "maapetit.feature_settings",
+    "custom_action_param": {
+      "mode": "image_recognition"
+    }
+  }
+}

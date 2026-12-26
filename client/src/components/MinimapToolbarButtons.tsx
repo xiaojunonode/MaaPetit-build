@@ -1,0 +1,330 @@
+/** 工具栏紧凑悬浮小地图开关与编辑/锁定切换按钮（仅 Tauri 桌面端显示）。 */
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { uiLanguage } from '@/i18n';
+import { invoke } from '@tauri-apps/api/core';
+import { listen } from '@tauri-apps/api/event';
+import { AppWindow, X, Layers, Lock, Map as MapIcon, Pencil } from 'lucide-react';
+import clsx from 'clsx';
+import { useAppStore } from '@/stores/appStore';
+import { isTauri } from '@/utils/paths';
+import { SidebarPopover } from './shell/SidebarPopover';
+import { ButtonGroup } from './ui/ButtonGroup';
+import { Button } from './ui/Button';
+import { Tooltip } from './ui/Tooltip';
+
+function formatInvokeError(err: unknown): string {
+  if (err instanceof Error && err.message) return err.message;
+  if (typeof err === 'string' && err.trim()) return err.trim();
+  try {
+    return JSON.stringify(err);
+  } catch {
+    return String(err);
+  }
+}
+
+export function MinimapToolbarButtons({
+  placement = 'toolbar',
+  collapsed = false,
+}: {
+  placement?: 'toolbar' | 'header' | 'sidebar';
+  collapsed?: boolean;
+}) {
+  const { t, i18n } = useTranslation();
+  const minimap = useAppStore((state) => state.minimapSettings);
+  const updateMinimapSettings = useAppStore((state) => state.updateMinimapSettings);
+  const [visible, setVisible] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const mapRef = useRef<HTMLButtonElement>(null);
+  const [editing, setEditing] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [lastError, setLastError] = useState<string | null>(null);
+  const busyRef = useRef(false);
+  const lastOpenedAtRef = useRef(0);
+
+  useEffect(() => {
+    if (!visible) setMenuOpen(false);
+  }, [visible]);
+
+  const reportError = (action: string, err: unknown) => {
+    const detail = formatInvokeError(err);
+    const message = `${action}: ${detail}`;
+    console.error('[minimap]', message, err);
+    setLastError(message);
+    const store = useAppStore.getState();
+    const targetId = store.activeInstanceId || store.instances[0]?.id;
+    if (targetId) {
+      store.addLog(targetId, { type: 'error', message });
+    }
+  };
+
+  useEffect(() => {
+    if (!isTauri()) return;
+    let alive = true;
+    const unsubs: Array<() => void> = [];
+
+    void (async () => {
+      try {
+        const [em, vis] = await Promise.all([
+          invoke<boolean>('get_minimap_edit_mode'),
+          invoke<boolean>('get_minimap_visible').catch(() => false),
+        ]);
+        if (alive) {
+          setEditing(Boolean(em));
+          setVisible(Boolean(vis));
+          if (vis) lastOpenedAtRef.current = Date.now();
+        }
+      } catch (err) {
+        console.warn('[minimap] failed to query initial minimap state:', err);
+      }
+      const u1 = await listen<boolean>('minimap:visibility', (ev) => {
+        if (!alive) return;
+        const next = Boolean(ev.payload);
+        if (next) lastOpenedAtRef.current = Date.now();
+        setVisible(next);
+        updateMinimapSettings({ enabled: next });
+      });
+      const u2 = await listen<boolean>('minimap:edit-mode', (ev) => {
+        if (alive) setEditing(Boolean(ev.payload));
+      });
+      if (alive) {
+        unsubs.push(u1, u2);
+      } else {
+        u1();
+        u2();
+      }
+    })();
+
+    return () => {
+      alive = false;
+      for (const fn of unsubs) fn();
+    };
+  }, [updateMinimapSettings]);
+
+  if (!isTauri()) return null;
+
+  const pushSettingsToBackend = () =>
+    invoke('sync_minimap_settings', {
+      settings: {
+        autoShow: Boolean(minimap.autoShow),
+        x: minimap.x ?? null,
+        y: minimap.y ?? null,
+        width: minimap.width,
+        height: minimap.height,
+        opacity: minimap.opacity,
+        viewMode: minimap.viewMode,
+        zoom: minimap.zoom,
+        language: uiLanguage(i18n.resolvedLanguage || i18n.language),
+        windowMode: minimap.windowMode ?? 'overlay',
+        allowCapture: minimap.allowCapture ?? false,
+      },
+      broadcast: true,
+    }).catch((err) => {
+      console.warn('[minimap] sync_minimap_settings failed:', err);
+    });
+
+  const handleToggleWindow = async () => {
+    if (busyRef.current) return;
+    if (visible && Date.now() - lastOpenedAtRef.current < 350) {
+      return;
+    }
+    busyRef.current = true;
+    setBusy(true);
+    try {
+      if (visible) {
+        await invoke('close_minimap_window');
+        setVisible(false);
+        setEditing(false);
+        setLastError(null);
+        updateMinimapSettings({ enabled: false });
+      } else {
+        await pushSettingsToBackend();
+        await invoke('open_minimap_window', {
+          x: minimap.x ?? null,
+          y: minimap.y ?? null,
+          width: minimap.width,
+          height: minimap.height,
+          editMode: false,
+        });
+        lastOpenedAtRef.current = Date.now();
+        setVisible(true);
+        setLastError(null);
+        updateMinimapSettings({ enabled: true });
+      }
+    } catch (err) {
+      reportError(visible ? t('minimap.close') : t('minimap.open'), err);
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
+  };
+
+  const handleToggleEdit = async () => {
+    if (busyRef.current || !visible) return;
+    busyRef.current = true;
+    setBusy(true);
+    try {
+      const next = !editing;
+      await invoke('set_minimap_edit_mode', { editing: next });
+      setEditing(next);
+      setLastError(null);
+    } catch (err) {
+      reportError(t('minimap.editMode'), err);
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
+  };
+
+  const isWindowed = (minimap.windowMode ?? 'overlay') === 'windowed';
+
+  const handleToggleWindowMode = async () => {
+    if (busyRef.current || !visible) return;
+    busyRef.current = true;
+    setBusy(true);
+    try {
+      const next = isWindowed ? 'overlay' : 'windowed';
+      const applied = await invoke<'overlay' | 'windowed'>('set_minimap_window_mode', { windowMode: next });
+      updateMinimapSettings({ windowMode: applied });
+      setLastError(null);
+    } catch (err) {
+      reportError(isWindowed ? t('minimap.switchToOverlay') : t('minimap.switchToWindowed'), err);
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
+  };
+
+  const toggleTitle = lastError
+    ? `${visible ? t('minimap.close') : t('minimap.open')} (${lastError})`
+    : visible
+      ? t('minimap.close')
+      : t('minimap.open');
+
+  const editTitle = `${editing ? t('minimap.lockDone') : t('minimap.editMode')} (${minimap.editHotkey})`;
+  const modeTitle = isWindowed ? t('minimap.switchToOverlay') : t('minimap.switchToWindowed');
+
+  if (placement === 'sidebar') {
+    const showMenu = visible;
+    const mapLabel = showMenu ? t('minimap.toggleTitle') : toggleTitle;
+    const buttonClass = (active: boolean) => clsx(
+      'size-8 max-w-full rounded-md inline-flex items-center justify-center transition-colors disabled:opacity-60',
+      active
+        ? 'text-accent bg-[var(--mp-accent-soft)]'
+        : 'text-text-secondary hover:bg-bg-hover hover:text-text-primary',
+    );
+    const runAction = (action: () => Promise<void>) => {
+      setMenuOpen(false);
+      void action();
+    };
+    const actions = (
+      <>
+        <Tooltip content={editTitle}>
+          <button type="button" aria-label={editTitle} aria-pressed={editing} disabled={busy}
+            onClick={() => runAction(handleToggleEdit)} className={buttonClass(editing)}>
+            {editing ? <Lock className="size-4" /> : <Pencil className="size-4" />}
+          </button>
+        </Tooltip>
+        <Tooltip content={modeTitle}>
+          <button type="button" aria-label={modeTitle} aria-pressed={isWindowed} disabled={busy}
+            onClick={() => runAction(handleToggleWindowMode)} className={buttonClass(isWindowed)}>
+            {isWindowed ? <Layers className="size-4" /> : <AppWindow className="size-4" />}
+          </button>
+        </Tooltip>
+      </>
+    );
+    return (
+      <div role="group" aria-label={t('minimap.toggleTitle')} className="contents">
+        <Tooltip content={mapLabel} className={menuOpen ? 'hidden' : undefined}>
+          <button
+            type="button"
+            ref={mapRef}
+            aria-haspopup={showMenu ? 'dialog' : undefined}
+            aria-label={mapLabel}
+            aria-pressed={visible}
+            aria-expanded={showMenu ? menuOpen : undefined}
+            disabled={busy}
+            onClick={() => {
+              if (showMenu) {
+                setMenuOpen(open => !open);
+              } else {
+                void handleToggleWindow();
+              }
+            }}
+            className={buttonClass(visible)}
+          >
+            <MapIcon className="size-4" aria-hidden="true" />
+          </button>
+        </Tooltip>
+        {showMenu && menuOpen && (
+          <SidebarPopover anchorRef={mapRef} collapsed={collapsed} label={mapLabel}
+            onClose={() => setMenuOpen(false)} className="flex gap-1 p-1">
+            {actions}
+            <Tooltip content={toggleTitle}>
+              <button type="button" aria-label={toggleTitle} disabled={busy}
+                onClick={() => runAction(handleToggleWindow)} className={buttonClass(false)}>
+                <X className="size-4" />
+              </button>
+            </Tooltip>
+          </SidebarPopover>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <ButtonGroup ariaLabel={t('minimap.toggleTitle')}>
+      <Button
+        variant="quiet"
+        icon={<MapIcon className="w-4 h-4" />}
+        collapseLabel
+        ariaLabel={toggleTitle}
+        tooltip={toggleTitle}
+        aria-disabled={busy}
+        onClick={() => void handleToggleWindow()}
+        className={clsx(
+          busy && 'opacity-60',
+          visible
+            ? 'mp-btn-selected'
+            : lastError
+              ? 'text-error hover:bg-error/10'
+              : undefined,
+        )}
+      >
+        {t('minimap.toggleTitle')}
+      </Button>
+      <Button
+        variant="quiet"
+        iconOnly
+        icon={editing ? <Lock className="w-3.5 h-3.5" /> : <Pencil className="w-3.5 h-3.5" />}
+        disabled={!visible}
+        aria-disabled={busy || !visible}
+        ariaLabel={visible ? editTitle : t('minimap.requiresVisible')}
+        tooltip={visible ? editTitle : t('minimap.requiresVisible')}
+        onClick={() => void handleToggleEdit()}
+        className={clsx(
+          !visible ? 'opacity-45 cursor-not-allowed' : busy ? 'opacity-60' : undefined,
+          editing
+            ? 'mp-accent-tint'
+            : undefined,
+        )}
+      />
+      <Button
+        variant="quiet"
+        iconOnly
+        icon={isWindowed ? <Layers className="w-3.5 h-3.5" /> : <AppWindow className="w-3.5 h-3.5" />}
+        disabled={!visible}
+        aria-disabled={busy || !visible}
+        ariaLabel={visible ? modeTitle : t('minimap.requiresVisible')}
+        tooltip={visible ? modeTitle : t('minimap.requiresVisible')}
+        onClick={() => void handleToggleWindowMode()}
+        className={clsx(
+          !visible ? 'opacity-45 cursor-not-allowed' : busy ? 'opacity-60' : undefined,
+          isWindowed
+            ? '!bg-indigo-500/20 !text-indigo-600 dark:!text-indigo-300'
+            : undefined,
+        )}
+      />
+    </ButtonGroup>
+  );
+}
