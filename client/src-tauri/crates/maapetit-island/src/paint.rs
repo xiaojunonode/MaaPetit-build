@@ -2476,7 +2476,6 @@ fn draw_strategy(
         ink,
         muted,
         sky,
-        ink,
         y,
         ..
     } = *ctx;
@@ -4413,6 +4412,7 @@ fn draw_drawer(ctx: &DrawerPaint<'_>, drawer: &crate::Drawer, f: &Capsule) -> Re
         solid,
         text,
         bold,
+        medium,
         ink,
         surface,
         apple,
